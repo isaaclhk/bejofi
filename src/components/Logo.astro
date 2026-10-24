@@ -1,34 +1,40 @@
 ---
-// The name, with each member's initial in her yarn colour.
+// The BE JoFi badge, sized by font-size (1em tall). `withName` adds the badge's
+// lettering beside it, for small spaces where the name inside the badge can't be read.
 interface Props {
   class?: string;
+  withName?: boolean;
 }
-const { class: className } = Astro.props;
+const { class: className, withName = false } = Astro.props;
 ---
 
-<span class:list={['logo', className]}>
-  <span class="b">B</span>
-  <span class="e">E</span>&nbsp;<span class="j">J</span>o<span class="f">F</span>i
-</span>
+{withName ? (
+  <span class:list={['logo logo--lockup', className]}>
+    <img class="logo__badge" src="/logo.svg" alt="" width="450" height="378" />
+    <img class="logo__name" src="/logo-name.svg" alt="BE JoFi" width="271" height="51" />
+  </span>
+) : (
+  <img class:list={['logo', className]} src="/logo.svg" alt="BE JoFi" width="450" height="378" />
+)}
 
 <style>
   .logo {
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    white-space: nowrap;
+    display: block;
+    height: 1em;
+    width: auto;
   }
-  .b {
-    color: var(--marigold);
+  .logo--lockup {
+    display: flex;
+    align-items: center;
+    gap: 0.22em;
+    height: auto;
   }
-  .e {
-    color: var(--raspberry);
+  .logo__badge {
+    height: 1em;
+    width: auto;
   }
-  .j {
-    color: var(--teal);
-  }
-  .f {
-    color: var(--leaf);
+  .logo__name {
+    height: 0.42em;
+    width: auto;
   }
 </style>

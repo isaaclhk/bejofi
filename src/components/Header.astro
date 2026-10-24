@@ -17,7 +17,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
 <header class="header">
   <div class="wrap header__inner">
     <a class="header__logo" href="/" aria-label="BE JoFi home">
-      <Logo />
+      <Logo withName />
     </a>
 
     <nav class="nav" aria-label="Main">
@@ -92,12 +92,11 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   .header.is-hidden {
     transform: translateY(-100%);
   }
-  .header__logo :global(.logo) {
-    display: inline-block;
+  .header__logo :global(.logo__badge) {
     transition: transform 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
   }
-  .header__logo:hover :global(.logo) {
-    transform: rotate(-3deg) scale(1.04);
+  .header__logo:hover :global(.logo__badge) {
+    transform: rotate(-8deg) scale(1.05);
   }
   .header__inner {
     display: flex;
@@ -106,7 +105,8 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     min-height: 68px;
   }
   .header__logo {
-    font-size: 1.75rem;
+    font-size: 3.5rem;
+    padding-block: 0.375rem;
     text-decoration: none;
     margin-right: auto;
   }
