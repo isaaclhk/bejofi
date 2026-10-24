@@ -13,6 +13,12 @@
   --pink: #e871bb;
   --pink-ink: #c93c8f;
 
+  /* The four initials (B, E, J, F), one colour per member, with the logo pink as E.
+     Only for the name and the makers, at display size; never behind products. */
+  --saffron: #c88300;
+  --teal: #0e808a;
+  --violet: #7a4cc2;
+
   --font-display: 'Funnel Display', 'Avenir Next', system-ui, sans-serif;
   --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'SF Mono', monospace;

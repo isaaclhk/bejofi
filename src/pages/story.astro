@@ -71,7 +71,9 @@ import { makers } from '../data/site';
       <ul class="makers">
         {makers.map((m, i) => (
           <li class="maker" data-reveal style={`--i: ${i}`}>
-            <span class="maker__initial">{m.initial}</span>
+            <span class="maker__initial" style={`color: var(--${m.colour})`}>
+              {m.initial}
+            </span>
             <span class="maker__name">{m.name ?? <span class="muted mono">Name to come</span>}</span>
           </li>
         ))}
@@ -177,7 +179,6 @@ import { makers } from '../data/site';
     font-weight: 800;
     font-size: 3rem;
     line-height: 1;
-    color: var(--pink-ink);
   }
   .maker__name {
     font-weight: 600;
