@@ -36,8 +36,8 @@ Photos uploaded in the admin are shrunk and saved as WebP in `public/products/` 
 
 1. Push this repository to GitHub and create a `preview` branch from `main`.
 2. Netlify: connect the repository with `main` as the production branch, and under branch deploys add only `preview`.
-3. Sign-in helper: deploy [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) to Cloudflare Workers (free), following its README. Put the worker's address in `base_url` in `public/admin/config.yml`.
-4. Each maker makes a free GitHub account; add them as collaborators on the repository.
+3. Sign-in: the admin uses Netlify's built-in GitHub sign-in. Register a GitHub OAuth app (callback URL `https://api.netlify.com/auth/done`) and add its client ID and secret in Netlify under Project configuration → Access & security → OAuth → Install provider → GitHub.
+4. Each maker makes a free GitHub account; add them under the repository's Settings → Collaborators with **Write** access.
 
 ## Still to fill in
 

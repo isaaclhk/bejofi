@@ -6,8 +6,9 @@ backend:
   name: github
   repo: isaaclhk/bejofi
   branch: preview
-  # TODO: the address of the sign-in helper (see README, "Admin").
-  base_url: https://TODO.workers.dev
+  # Sign-in goes through Netlify's built-in GitHub sign-in (see README, "One-time setup"),
+  # set up on this project, so it works from the live site and the preview site alike.
+  site_domain: bejofi.netlify.app
   # Shows the "Publish changes" button; saving alone never touches the live site.
   skip_ci: false
   commit_messages:
