@@ -1,7 +1,7 @@
-# The admin saves to the `preview` branch. Netlify only builds `main`, so saving is free.
+# The admin saves to the `preview` branch, which Netlify builds as a preview site.
 # - Every save: check the site still builds, so mistakes show up before publishing.
 # - "Publish changes" in the admin: build again and, only if that works, move the
-#   changes to `main`, which Netlify then puts live (one deploy).
+#   changes to `main`, which Netlify then puts live (one production deploy).
 name: Site
 
 on:

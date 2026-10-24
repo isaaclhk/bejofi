@@ -11,13 +11,17 @@ npm run dev
 
 `npm run build` writes the finished site to `dist/`. `npm run check` looks for code errors; it also runs, with Prettier, before every commit.
 
+## Working on the site
+
+Do all work on `preview`, code and content alike, and check it on the preview site. Publishing (below) is what puts it live.
+
 ## Editing content: the admin
 
 The makers edit products, yarn colours and shop details at `/admin/` ([Sveltia CMS](https://github.com/sveltia/sveltia-cms), set up in `public/admin/config.yml`).
 
-- **Saving** stores the change on the `preview` branch. The live site doesn't change, and Netlify doesn't build.
+- **Saving** stores the change on the `preview` branch. The live site doesn't change; Netlify rebuilds the preview site (`preview--<site>.netlify.app`) so you can check it.
 - After each save, GitHub checks that the site still builds (`.github/workflows/site.yml`).
-- The admin's **Publish changes** button builds once more and, only if that works, moves everything to `main`. Netlify then deploys once. If the build fails, nothing goes live and GitHub emails whoever pressed the button.
+- The admin's **Publish changes** button builds once more and, only if that works, moves everything to `main`. Netlify then makes one production deploy. If the build fails, nothing goes live and GitHub emails whoever pressed the button.
 - **Show on site**, on each product, hides a piece without deleting it.
 
 What's behind the forms:
@@ -31,7 +35,7 @@ Photos uploaded in the admin are shrunk and saved as WebP in `public/products/` 
 ### One-time setup
 
 1. Push this repository to GitHub and create a `preview` branch from `main`.
-2. Netlify: connect the repository with `main` as the production branch, and set branch deploys to **none** so `preview` never builds.
+2. Netlify: connect the repository with `main` as the production branch, and under branch deploys add only `preview`.
 3. Sign-in helper: deploy [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) to Cloudflare Workers (free), following its README. Put the worker's address in `base_url` in `public/admin/config.yml`.
 4. Each maker makes a free GitHub account; add them as collaborators on the repository.
 
