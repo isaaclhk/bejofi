@@ -1,0 +1,348 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProductImage from '../../components/ProductImage.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import HowToOrder from '../../components/HowToOrder.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import YarnPicker from '../../components/YarnPicker.astro';
+import { categories, categoryLabel, formatPrice, site } from '../../data/site';
+import { whatsappLink, greeting } from '../../lib/whatsapp';
+import { yarnColours } from '../../data/yarns';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products', ({ data }) => data.show);
+  return products.map((product) => ({ params: { id: product.id }, props: { product } }));
+}
+
+interface Props {
+  product: CollectionEntry<'products'>;
+}
+const { product } = Astro.props;
+const p = product.data;
+const { Content } = await render(product);
+const singular = categories.find((c) => c.id === p.category)?.singular ?? 'Piece';
+
+const related = (await getCollection('products', ({ data }) => data.show))
+  .filter((o) => o.data.category === p.category && o.id !== product.id)
+  .slice(0, 4);
+
+const price = formatPrice(p.price);
+const baseMessage = `${greeting} I'd like to order:\n${p.title}${p.price == null ? '' : ` (${price})`}`;
+
+const specs = [
+  { label: 'Fibre', value: p.details.fibre },
+  { label: 'Size', value: p.details.size },
+  { label: 'Care', value: p.details.care },
+  { label: 'Making time', value: p.makingTime },
+];
+const gallery = [
+  { image: p.images[0], label: `${singular}, front` },
+  { image: p.images[1], label: `${singular}, stitch close-up`, closeUp: true },
+  { image: p.images[2], label: `${singular}, in use` },
+];
+---
+
+<Base title={p.title} description={p.summary}>
+  <div class="wrap page">
+    <nav class="crumbs mono" aria-label="Breadcrumb">
+      <a href="/shop/">Shop</a> / <a href={`/shop/?c=${p.category}`}>{categoryLabel(p.category)}</a>
+    </nav>
+
+    <article class="product">
+      <div class="gallery">
+        <ProductImage image={gallery[0].image} fallback={gallery[0].label} eager />
+        <div class="gallery__more">
+          {gallery.slice(1).map((g) => (
+            <ProductImage image={g.image} fallback={g.label} closeUp={g.closeUp} />
+          ))}
+        </div>
+      </div>
+
+      <div class="info">
+        <header class="info__head">
+          {p.example && <span class="tag mono">Example product</span>}
+          <h1>{p.title}</h1>
+          <p class="price mono">{price}</p>
+          <p class="status">
+            {p.limited ? <strong>{p.limited}</strong> : <strong>Made to order</strong>}
+            <span class="muted"> · {p.makingTime ? `ready in ${p.makingTime}` : 'making time to confirm'}</span>
+          </p>
+        </header>
+
+        <div class="desc">
+          <Content />
+        </div>
+
+        <form class="order" data-order data-base={baseMessage} data-number={site.whatsappNumber} novalidate>
+          <div class="field">
+            <label for="colour">
+              Colours you'd like <span class="hint">(optional)</span>
+            </label>
+            <input
+              class="input"
+              id="colour"
+              name="colour"
+              type="text"
+              placeholder={yarnColours[0] ? `e.g. ${yarnColours[0].code} ${yarnColours[0].name}` : undefined}
+            />
+            <YarnPicker target="colour" />
+            <span class="hint">Not sure yet? Leave it blank and we can choose together in the chat.</span>
+          </div>
+
+          {p.personalisable && (
+            <div class="field">
+              <label for="personal">Name or message to add</label>
+              <input class="input" id="personal" name="personal" type="text" />
+              {p.personalisationNote && <span class="hint">{p.personalisationNote}</span>}
+            </div>
+          )}
+
+          <div class="order__row">
+            <div class="field">
+              <label for="qty">How many</label>
+              <input class="input" id="qty" name="qty" type="number" min="1" max="50" value="1" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label for="needed">
+                Needed by <span class="muted">(optional)</span>
+              </label>
+              <input class="input" id="needed" name="needed" type="date" />
+            </div>
+          </div>
+
+          <div class="order__bar">
+            <a class="btn order__btn" href={whatsappLink(baseMessage)} target="_blank" rel="noopener" data-order-link>
+              <WhatsAppIcon />
+              Order on WhatsApp
+            </a>
+          </div>
+          <p class="hint order__note">
+            This opens WhatsApp with your order typed in. We'll reply to confirm the price and when it'll be ready, then
+            you pay by PayNow.
+          </p>
+        </form>
+
+        <dl class="label mono" aria-label="Details">
+          {specs.map((s) => (
+            <div class="label__row">
+              <dt>{s.label}</dt>
+              <dd class:list={{ label__tbc: !s.value }}>{s.value ?? 'To confirm'}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <a class="custom-link" href={`/custom/?from=${product.id}`}>
+          Want it different? <strong>Request a custom version →</strong>
+        </a>
+
+        <section class="info__how" aria-labelledby="how-h">
+          <h2 id="how-h" class="info__h">
+            How ordering works
+          </h2>
+          <HowToOrder compact />
+        </section>
+      </div>
+    </article>
+
+    {related.length > 0 && (
+      <section class="related" aria-labelledby="rel-h">
+        <h2 id="rel-h">More {categoryLabel(p.category).toLowerCase()}</h2>
+        <div class="grid">
+          {related.map((r) => (
+            <ProductCard product={r} />
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-order]');
+  const link = document.querySelector<HTMLAnchorElement>('[data-order-link]');
+
+  function formatDate(value: string) {
+    const d = new Date(`${value}T00:00:00`);
+    return d.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  function update() {
+    if (!form || !link) return;
+    const data = new FormData(form);
+    const get = (k: string) => String(data.get(k) ?? '').trim();
+    const lines = [form.dataset.base ?? ''];
+    if (get('colour')) lines.push(`Colours: ${get('colour')}`);
+    if (get('personal')) lines.push(`Name or message to add: ${get('personal')}`);
+    const qty = Math.max(1, parseInt(get('qty'), 10) || 1);
+    lines.push(`How many: ${qty}`);
+    if (get('needed')) lines.push(`Needed by: ${formatDate(get('needed'))}`);
+    lines.push(location.href.split('?')[0], '', 'Delivery or collection: ');
+    const number = form.dataset.number;
+    const base = number ? `https://wa.me/${number}` : 'https://wa.me/';
+    link.href = `${base}?text=${encodeURIComponent(lines.join('\n'))}`;
+  }
+
+  form?.addEventListener('input', update);
+  form?.addEventListener('submit', (e) => e.preventDefault());
+  update();
+</script>
+
+<style>
+  .crumbs {
+    padding-block: 1.5rem;
+    color: var(--ink-soft);
+  }
+  .crumbs a {
+    color: var(--ink);
+  }
+  .product {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .gallery {
+    display: grid;
+    gap: 1rem;
+  }
+  .gallery__more {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .info {
+    display: grid;
+    gap: 2rem;
+  }
+  .info__head {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+  }
+  .info__head h1 {
+    font-size: var(--step-3);
+  }
+  .price {
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+  .tag {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--cotton);
+    font-size: 0.75rem;
+  }
+  .desc :global(p + p) {
+    margin-top: 0.75rem;
+  }
+
+  .order {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .order__row {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 1rem;
+  }
+  .order__btn {
+    width: 100%;
+  }
+  .order__note {
+    margin-top: -0.5rem;
+  }
+
+  /* Care-label block: the facts a buyer checks before ordering */
+  .label {
+    margin: 0;
+    border: 1.5px solid var(--ink);
+    border-radius: 10px;
+  }
+  .label__row {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+  }
+  .label__row + .label__row {
+    border-top: 1px dashed var(--line);
+  }
+  .label dt {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.75rem;
+    padding-top: 0.1rem;
+  }
+  .label dd {
+    margin: 0;
+  }
+  .label__tbc {
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .custom-link {
+    display: block;
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    background: var(--stone);
+    text-decoration: none;
+  }
+  .custom-link:hover strong {
+    text-decoration: underline;
+  }
+
+  .info__h {
+    font-size: var(--step-1);
+    margin-bottom: 1rem;
+  }
+
+  .related {
+    margin-top: var(--space-section);
+  }
+  .related h2 {
+    font-size: var(--step-2);
+    margin-bottom: 1.5rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+  }
+
+  @media (max-width: 900px) {
+    .product {
+      grid-template-columns: 1fr;
+    }
+    .info {
+      position: static;
+    }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem 0.85rem;
+    }
+    /* Keep the order button within thumb's reach on phones */
+    .order__bar {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 15;
+      padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+      background: rgb(255 255 255 / 0.96);
+      border-top: 1px solid var(--line);
+    }
+    :global(body) {
+      padding-bottom: 88px;
+    }
+  }
+  @media (max-width: 420px) {
+    .order__row {
+      grid-template-columns: 1fr;
+    }
+    .label__row {
+      grid-template-columns: 7.5rem 1fr;
+    }
+  }
+</style>

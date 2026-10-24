@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+import HowToOrder from '../components/HowToOrder.astro';
+import { site } from '../data/site';
+import { whatsappLink, greeting } from '../lib/whatsapp';
+
+const faqs = [
+  {
+    q: 'Do I need an account?',
+    a: 'No. Tap "Order on WhatsApp" on any design, or send a custom request, and your order is typed into a WhatsApp message for you.',
+  },
+  {
+    q: 'How long does it take?',
+    a: 'Every piece is made to order, so it depends on the piece. Each design shows its making time, and we confirm it in the chat before you pay.',
+  },
+  {
+    q: 'How do I pay?',
+    a: 'By PayNow, once we have confirmed the price and timing with you.',
+  },
+  {
+    q: 'How do I get my piece?',
+    a: site.delivery ?? 'Delivery and collection details to come.',
+    placeholder: !site.delivery,
+  },
+  {
+    q: "I don't use WhatsApp. Can I still order?",
+    a: site.instagram
+      ? 'Yes, send us a message on Instagram or Facebook instead.'
+      : 'Yes, send us a message on Instagram or Facebook instead. Links to come.',
+  },
+];
+---
+
+<Base
+  title="How to order"
+  description="How to order a BE JoFi crochet piece: choose a design or send a custom request on WhatsApp, then pay by PayNow."
+>
+  <section class="wrap how">
+    <header class="how__head">
+      <h1>How to order</h1>
+      <p class="muted">
+        Every piece is made by hand once you order. There's no checkout: we sort everything out with you in a WhatsApp
+        chat.
+      </p>
+    </header>
+
+    <HowToOrder />
+
+    <div class="how__actions">
+      <a class="btn" href="/shop/">
+        Shop the designs
+      </a>
+      <a class="btn btn--ghost" href="/custom/">
+        Request a custom piece
+      </a>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <dl>
+        {faqs.map((f) => (
+          <div class="faq__item">
+            <dt>{f.q}</dt>
+            <dd class:list={{ muted: f.placeholder }}>{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="faq__more">
+        Something else?{' '}
+        <a href={whatsappLink(`${greeting} `)} target="_blank" rel="noopener">
+          Message us on WhatsApp
+        </a>
+        .
+      </p>
+    </section>
+  </section>
+</Base>
+
+<style>
+  .how {
+    padding-top: clamp(2rem, 5vw, 4rem);
+  }
+  .how__head {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 52ch;
+    margin-bottom: 3rem;
+  }
+  .how__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+  .faq {
+    margin-top: var(--space-section);
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+  }
+  .faq h2 {
+    font-size: var(--step-2);
+  }
+  .faq dl {
+    margin: 0;
+  }
+  .faq__item {
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .faq__item dt {
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+  .faq__item dd {
+    margin: 0;
+  }
+  .faq__more {
+    grid-column: 2;
+  }
+  @media (max-width: 760px) {
+    .faq {
+      grid-template-columns: 1fr;
+    }
+    .faq__more {
+      grid-column: 1;
+    }
+  }
+</style>

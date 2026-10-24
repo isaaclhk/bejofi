@@ -1,0 +1,404 @@
+---
+// Home hero: the headline word and the photo cycle together through what we make.
+import Placeholder from './Placeholder.astro';
+
+const slides = [
+  { word: 'bags', category: 'bags', label: 'Bags', colour: 'marigold' },
+  { word: 'pouches', category: 'pouches', label: 'Pouches', colour: 'raspberry' },
+  { word: 'bag charms', category: 'bag-charms', label: 'Bag charms', colour: 'teal' },
+  { word: 'little friends', category: 'amigurumi', label: 'Amigurumi', colour: 'leaf' },
+  { word: 'gifts', category: 'personalised', label: 'Personalised gifts', colour: 'marigold' },
+];
+---
+
+<section class="hero wrap" data-hero>
+  <div class="hero__text">
+    <h1>
+      <span class="visually-hidden">
+        Crochet bags, pouches, bag charms, little friends and gifts, made for you by four mothers.
+      </span>
+      <span aria-hidden="true" class="hero__line">
+        <span class="rise" style="--i: 0">
+          Crochet
+        </span>
+        <span class="words rise" style="--i: 1">
+          {slides.map((s, i) => (
+            <span class:list={['word', s.colour, { 'is-active': i === 0 }]} data-word>
+              {s.word}
+            </span>
+          ))}
+        </span>
+        <span class="rise" style="--i: 2">
+          made for you
+        </span>
+        <span class="rise" style="--i: 3">
+          by four mothers.
+        </span>
+      </span>
+    </h1>
+    <p class="hero__lead rise" style="--i: 4">
+      Choose one of our designs or ask for something of your own. Every piece is crocheted by hand once you order.
+    </p>
+    <div class="hero__actions rise" style="--i: 5">
+      <a class="btn" href="/shop/">
+        Shop the designs{' '}
+        <span class="arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
+      <a class="btn btn--ghost" href="/custom/">
+        Request a custom piece
+      </a>
+    </div>
+  </div>
+
+  <div class="hero__media rise" style="--i: 2">
+    <div class="slides">
+      {slides.map((s, i) => (
+        <a
+          class:list={['slide', { 'is-active': i === 0 }]}
+          href={`/shop/?c=${s.category}`}
+          data-slide
+          tabindex={i === 0 ? undefined : -1}
+          aria-hidden={i === 0 ? undefined : 'true'}
+        >
+          <Placeholder label={`${s.label} · styled shot`} />
+          <span class="slide__chip">
+            See {s.label.toLowerCase()}{' '}
+            <span class="arrow" aria-hidden="true">
+              →
+            </span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <div class="controls">
+      <div class="dots" role="group" aria-label="Choose what to show">
+        {slides.map((s, i) => (
+          <button
+            type="button"
+            class="dot"
+            data-dot
+            aria-label={`Show ${s.label.toLowerCase()}`}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            <span class="dot__fill" />
+          </button>
+        ))}
+      </div>
+      <button type="button" class="pause" data-pause aria-label="Pause">
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="pause__icon pause__icon--pause">
+          <rect x="3" y="2" width="3.5" height="12" rx="1"></rect>
+          <rect x="9.5" y="2" width="3.5" height="12" rx="1"></rect>
+        </svg>
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="pause__icon pause__icon--play">
+          <path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const INTERVAL = 3400;
+  document.querySelectorAll<HTMLElement>('[data-hero]').forEach((hero) => {
+    const words = [...hero.querySelectorAll<HTMLElement>('[data-word]')];
+    const slides = [...hero.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...hero.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const pauseBtn = hero.querySelector<HTMLButtonElement>('[data-pause]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let current = 0;
+    let timer: number | undefined;
+    let paused = reduce;
+    let hovering = false;
+
+    function show(next: number) {
+      if (next === current) return;
+      words[current].classList.remove('is-active');
+      words[current].classList.add('is-leaving');
+      const leaving = words[current];
+      setTimeout(() => leaving.classList.remove('is-leaving'), 600);
+      words[next].classList.add('is-active');
+
+      slides.forEach((s, i) => {
+        const on = i === next;
+        s.classList.toggle('is-active', on);
+        if (on) {
+          s.removeAttribute('aria-hidden');
+          s.removeAttribute('tabindex');
+        } else {
+          s.setAttribute('aria-hidden', 'true');
+          s.setAttribute('tabindex', '-1');
+        }
+      });
+      dots.forEach((d, i) => d.setAttribute('aria-pressed', String(i === next)));
+      current = next;
+      restartFill();
+    }
+
+    function restartFill() {
+      hero.classList.remove('is-ticking');
+      void hero.offsetWidth;
+      if (!paused && !hovering) hero.classList.add('is-ticking');
+    }
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (paused || hovering) return;
+      timer = window.setTimeout(() => {
+        show((current + 1) % slides.length);
+        schedule();
+      }, INTERVAL);
+    }
+
+    function setPaused(value: boolean) {
+      paused = value;
+      hero.classList.toggle('is-paused', paused);
+      pauseBtn?.setAttribute('aria-label', paused ? 'Play' : 'Pause');
+      restartFill();
+      schedule();
+    }
+
+    dots.forEach((d, i) =>
+      d.addEventListener('click', () => {
+        show(i);
+        schedule();
+      }),
+    );
+    pauseBtn?.addEventListener('click', () => setPaused(!paused));
+
+    const media = hero.querySelector('.hero__media');
+    media?.addEventListener('mouseenter', () => {
+      hovering = true;
+      hero.classList.remove('is-ticking');
+      schedule();
+    });
+    media?.addEventListener('mouseleave', () => {
+      hovering = false;
+      restartFill();
+      schedule();
+    });
+
+    hero.style.setProperty('--interval', `${INTERVAL}ms`);
+    hero.classList.add('is-ready');
+    setPaused(paused);
+  });
+</script>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding-block: clamp(2rem, 5vw, 4.5rem);
+  }
+  .hero__text {
+    display: grid;
+    gap: 1.5rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 1.5rem + 3.4vw, 4.75rem);
+    line-height: 1;
+  }
+  .hero__line {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__line > span {
+    display: block;
+  }
+
+  /* The rotating word: every word sits in the same grid cell */
+  .words {
+    display: grid !important;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+  .word {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(100%);
+    transition:
+      transform 600ms cubic-bezier(0.7, 0, 0.2, 1),
+      opacity 400ms ease;
+  }
+  .word.is-active {
+    opacity: 1;
+    transform: none;
+  }
+  .word.is-leaving {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  .marigold {
+    color: var(--marigold);
+  }
+  .raspberry {
+    color: var(--raspberry);
+  }
+  .teal {
+    color: var(--teal);
+  }
+  .leaf {
+    color: var(--leaf);
+  }
+
+  .hero__lead {
+    font-size: var(--step-1);
+    max-width: 36ch;
+    color: var(--ink-soft);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* Page-load entrance */
+  :global(html.js) .rise {
+    animation: rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 100ms);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+  }
+
+  /* Photos */
+  .hero__media {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .slides {
+    display: grid;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .slide {
+    grid-area: 1 / 1;
+    position: relative;
+    display: block;
+    opacity: 0;
+    transform: scale(1.04);
+    transition:
+      opacity 800ms ease,
+      transform 1600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    pointer-events: none;
+    text-decoration: none;
+  }
+  .slide.is-active {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .slide__chip {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--cotton);
+    font-weight: 600;
+    font-size: var(--step--1);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .dots {
+    flex: 1;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 6px;
+  }
+  .dot {
+    position: relative;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .dot::before,
+  .dot__fill {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 4px;
+    margin-top: -2px;
+    border-radius: 2px;
+  }
+  .dot::before {
+    background: var(--line);
+  }
+  .dot__fill {
+    background: var(--ink);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .dot[aria-pressed='true'] .dot__fill {
+    transform: scaleX(1);
+  }
+  .is-ticking .dot[aria-pressed='true'] .dot__fill {
+    animation: fill var(--interval, 3400ms) linear both;
+  }
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .pause {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
+    background: var(--cotton);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .pause:hover {
+    border-color: var(--ink);
+  }
+  .pause__icon {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
+  }
+  .pause__icon--play,
+  .is-paused .pause__icon--pause {
+    display: none;
+  }
+  .is-paused .pause__icon--play {
+    display: block;
+  }
+  /* Without JS the controls do nothing, so hide them */
+  .hero:not(.is-ready) .controls {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .word,
+    .slide {
+      transition: none;
+    }
+  }
+</style>

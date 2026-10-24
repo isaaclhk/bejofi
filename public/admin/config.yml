@@ -1,0 +1,180 @@
+# The admin at /admin/, where the makers edit products, yarn colours and shop details.
+# Saves go to the `preview` branch; the live site only changes when someone presses
+# "Publish changes" (see .github/workflows/site.yml).
+
+backend:
+  name: github
+  repo: isaaclhk/bejofi
+  branch: preview
+  # TODO: the address of the sign-in helper (see README, "Admin").
+  base_url: https://TODO.workers.dev
+  # Shows the "Publish changes" button; saving alone never touches the live site.
+  skip_ci: false
+  commit_messages:
+    create: 'Added {{collection}} “{{slug}}”'
+    update: 'Edited {{collection}} “{{slug}}”'
+    delete: 'Removed {{collection}} “{{slug}}”'
+    uploadMedia: 'Uploaded “{{path}}”'
+    deleteMedia: 'Deleted “{{path}}”'
+
+media_folder: public/products
+public_folder: /products
+media_libraries:
+  default:
+    config:
+      # Shrink phone photos before they're uploaded.
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1600
+          height: 2000
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: products
+    label: Products
+    label_singular: Product
+    folder: src/content/products
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: '{{title}}'
+    summary: '{{title}}'
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Name }
+      - name: category
+        label: Category
+        widget: select
+        options:
+          - { label: Bags, value: bags }
+          - { label: Pouches, value: pouches }
+          - { label: Bag charms, value: bag-charms }
+          - { label: Amigurumi, value: amigurumi }
+          - { label: Personalised gifts, value: personalised }
+      - { name: summary, label: Short description, hint: 'One sentence, shown on the shop page.' }
+      - name: show
+        label: Show on site
+        widget: boolean
+        default: true
+        hint: Turn off to hide this piece without deleting it, e.g. a limited edition out of season.
+      - {
+          name: price,
+          label: Price (S$),
+          widget: number,
+          value_type: float,
+          min: 0,
+          required: false,
+          hint: Leave blank until it's decided.,
+        }
+      - { name: makingTime, label: Making time, required: false, hint: 'e.g. about 2 weeks' }
+      - {
+          name: limited,
+          label: Limited edition,
+          required: false,
+          hint: "When ordering closes, e.g. Order by 31 December. Leave blank if it isn't limited.",
+        }
+      - { name: personalisable, label: Can be personalised, widget: boolean, default: false }
+      - {
+          name: personalisationNote,
+          label: What can be personalised,
+          required: false,
+          hint: 'e.g. Add a name, up to 10 letters',
+        }
+      - name: details
+        label: Details
+        widget: object
+        required: false
+        fields:
+          - { name: fibre, label: Yarn, required: false, hint: 'e.g. 100% cotton' }
+          - { name: size, label: Size, required: false, hint: 'e.g. 35 × 30 cm' }
+          - { name: care, label: Care, required: false, hint: 'e.g. Hand wash cold, dry flat' }
+      - name: images
+        label: Photos
+        label_singular: photo
+        widget: list
+        required: false
+        hint: Main photo first; the second shows when someone hovers. Upright (4:5) photos work best.
+        fields:
+          - { name: src, label: Photo, widget: image }
+          - {
+              name: alt,
+              label: Describe the photo,
+              hint: "For people who can't see it, e.g. Mustard sunflower tote, front",
+            }
+      - { name: order, label: Position, widget: number, value_type: int, default: 100, hint: Lower numbers show first. }
+      - {
+          name: example,
+          label: Example product,
+          widget: boolean,
+          default: false,
+          required: false,
+          hint: Placeholder; delete these once real products are in.,
+        }
+      - { name: body, label: Description, widget: markdown }
+
+  - name: shop
+    label: Shop
+    files:
+      - name: colours
+        label: Yarn colours
+        file: src/data/yarns.json
+        fields:
+          - {
+              name: examples,
+              label: These are placeholder colours,
+              widget: boolean,
+              default: true,
+              hint: Turn off once the real colours are in.,
+            }
+          - name: colours
+            label: Colours
+            label_singular: colour
+            widget: list
+            summary: '{{code}} {{name}}'
+            fields:
+              - { name: code, label: Code, hint: 'Customers quote this on WhatsApp, e.g. 08' }
+              - { name: name, label: Name }
+              - { name: hex, label: Colour, widget: color, hint: Shown until there's a photo. }
+              - {
+                  name: image,
+                  label: Photo of the yarn,
+                  widget: image,
+                  required: false,
+                  media_folder: /public/yarn,
+                  public_folder: /yarn,
+                }
+              - { name: out, label: Run out for now, widget: boolean, default: false, required: false }
+      - name: settings
+        label: Shop details
+        file: src/data/settings.json
+        fields:
+          - {
+              name: whatsappNumber,
+              label: WhatsApp number,
+              required: false,
+              pattern: ['^\d*$', 'Digits only, with 65 in front, e.g. 6591234567'],
+            }
+          - { name: instagram, label: Instagram link, required: false }
+          - { name: facebook, label: Facebook link, required: false }
+          - {
+              name: delivery,
+              label: Delivery and collection,
+              widget: text,
+              required: false,
+              hint: Shown on the How to order page.,
+            }
+          - name: fairs
+            label: Craft fairs
+            label_singular: fair
+            widget: list
+            required: false
+            summary: '{{name}}, {{date}}'
+            fields:
+              - { name: name, label: Fair }
+              - { name: date, label: Date, hint: 'e.g. 14–15 December' }
+              - { name: place, label: Place }

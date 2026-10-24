@@ -1,0 +1,55 @@
+---
+// Stand-in for a photo that hasn't been taken yet. Clearly labelled so it never passes for the real thing.
+interface Props {
+  label: string;
+  ratio?: string;
+  closeUp?: boolean;
+  class?: string;
+}
+const { label, ratio = '4 / 5', closeUp = false, class: className } = Astro.props;
+---
+
+<div
+  class:list={['ph', { 'ph--close': closeUp }, className]}
+  style={`aspect-ratio: ${ratio}`}
+  role="img"
+  aria-label={`Photo to come: ${label}`}
+>
+  <span class="ph__label mono">
+    <strong>Photo to come</strong> · {label}
+  </span>
+</div>
+
+<style>
+  .ph {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius);
+    background-color: var(--stone);
+    /* rows of stitches */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='24' viewBox='0 0 28 24'%3E%3Cg fill='none' stroke='%23DCD9D3' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 4c1.5 6 4.5 11 10 15'/%3E%3Cpath d='M24 4c-1.5 6-4.5 11-10 15'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 28px 24px;
+    overflow: hidden;
+  }
+  .ph--close {
+    background-size: 84px 72px;
+    background-position: 14px 6px;
+  }
+  .ph__label {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    right: 12px;
+    width: fit-content;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    background: var(--cotton);
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+  .ph__label strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

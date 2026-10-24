@@ -1,0 +1,207 @@
+---
+import Logo from './Logo.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { whatsappLink, greeting } from '../lib/whatsapp';
+
+const links = [
+  { href: '/shop/', label: 'Shop' },
+  { href: '/custom/', label: 'Custom request' },
+  { href: '/colours/', label: 'Yarn colours' },
+  { href: '/story/', label: 'Our story' },
+  { href: '/how-to-order/', label: 'How to order' },
+];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="header__logo" href="/" aria-label="BE JoFi home">
+      <Logo />
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {links.map((l) => (
+          <li>
+            <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="header__chat" href={whatsappLink(`${greeting} `)} target="_blank" rel="noopener">
+      <WhatsAppIcon />
+      <span>Message us</span>
+    </a>
+
+    <details class="menu">
+      <summary>Menu</summary>
+      <ul>
+        {links.map((l) => (
+          <li>
+            <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+              {l.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href={whatsappLink(`${greeting} `)} target="_blank" rel="noopener">
+            Message us on WhatsApp
+          </a>
+        </li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Tuck the header away while scrolling down; bring it back on the way up.
+  const header = document.querySelector<HTMLElement>('.header');
+  const menu = header?.querySelector('details');
+  let lastY = window.scrollY;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!header) return;
+      const y = window.scrollY;
+      const goingDown = y > lastY;
+      if (Math.abs(y - lastY) < 6) return;
+      header.classList.toggle(
+        'is-hidden',
+        goingDown && y > 160 && !menu?.open && !header.contains(document.activeElement),
+      );
+      lastY = y;
+    },
+    { passive: true },
+  );
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgb(255 255 255 / 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .header.is-hidden {
+    transform: translateY(-100%);
+  }
+  .header__logo :global(.logo) {
+    display: inline-block;
+    transition: transform 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .header__logo:hover :global(.logo) {
+    transform: rotate(-3deg) scale(1.04);
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    min-height: 68px;
+  }
+  .header__logo {
+    font-size: 1.75rem;
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .nav ul,
+  .menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav ul {
+    display: flex;
+    gap: 1.75rem;
+  }
+  .nav a,
+  .menu a {
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .nav a:hover,
+  .nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+  .header__chat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.4rem 1rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .header__chat:hover {
+    background: var(--stone);
+  }
+  .header__chat :global(svg) {
+    width: 1.15em;
+    height: 1.15em;
+  }
+
+  .menu {
+    display: none;
+    position: relative;
+  }
+  .menu summary {
+    list-style: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 1rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu[open] summary {
+    background: var(--ink);
+    color: var(--cotton);
+  }
+  .menu ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: min(80vw, 280px);
+    padding: 0.5rem;
+    background: var(--cotton);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 32px rgb(35 32 58 / 0.12);
+  }
+  .menu li a {
+    display: block;
+    padding: 0.75rem 0.85rem;
+    border-radius: 8px;
+  }
+  .menu li a:hover,
+  .menu li a[aria-current='page'] {
+    background: var(--stone);
+  }
+
+  @media (max-width: 980px) {
+    .nav,
+    .header__chat {
+      display: none;
+    }
+    .menu {
+      display: block;
+    }
+  }
+</style>

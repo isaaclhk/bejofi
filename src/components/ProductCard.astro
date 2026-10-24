@@ -1,0 +1,103 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProductImage from './ProductImage.astro';
+import { categories, formatPrice } from '../data/site';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+  // Position in its row, used to stagger the scroll-in.
+  index?: number;
+}
+const { product, index = 0 } = Astro.props;
+const p = product.data;
+const singular = categories.find((c) => c.id === p.category)?.singular ?? 'Piece';
+---
+
+<article class="card" data-category={p.category} data-reveal style={`--i: ${index % 4}`}>
+  <a class="card__link" href={`/shop/${product.id}/`}>
+    <div class="card__media">
+      <ProductImage image={p.images[0]} fallback={`${singular}, front`} />
+      <ProductImage class="card__alt" image={p.images[1]} fallback={`${singular}, stitch close-up`} closeUp />
+      {p.example && <span class="tag mono">Example</span>}
+    </div>
+    <h3 class="card__title">{p.title}</h3>
+  </a>
+  <p class="card__meta mono">
+    <span class="card__price">{formatPrice(p.price)}</span>
+    <span class="muted">{p.limited ? 'Limited edition' : 'Made to order'}</span>
+  </p>
+</article>
+
+<style>
+  .card {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .card__link {
+    display: grid;
+    gap: 0.75rem;
+    text-decoration: none;
+    border-radius: var(--radius);
+  }
+  .card__media {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition:
+      transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 360ms ease;
+  }
+  .card__media > :global(*) {
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @media (hover: hover) {
+    .card__link:hover .card__media {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px -18px rgb(35 32 58 / 0.35);
+    }
+    .card__link:hover .card__media > :global(*) {
+      transform: scale(1.04);
+    }
+  }
+  .card__media :global(.card__alt) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition:
+      opacity 260ms ease,
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @media (hover: hover) {
+    .card__link:hover :global(.card__alt) {
+      opacity: 1;
+    }
+  }
+  .card__link:hover .card__title {
+    text-decoration: underline;
+  }
+  .card__title {
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+  .card__price {
+    font-weight: 600;
+  }
+  .tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--cotton);
+    font-size: 0.75rem;
+  }
+</style>

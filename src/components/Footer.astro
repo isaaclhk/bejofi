@@ -1,0 +1,118 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+import { whatsappLink, greeting } from '../lib/whatsapp';
+
+const channels = [
+  { label: 'WhatsApp', href: whatsappLink(`${greeting} `) },
+  { label: 'Instagram', href: site.instagram },
+  { label: 'Facebook', href: site.facebook },
+];
+---
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="footer__logo">
+        <Logo />
+      </span>
+      <p class="muted">Four mothers, one shared journey, creating with love, one stitch at a time.</p>
+    </div>
+
+    <nav aria-label="Shop">
+      <h2 class="footer__h mono">Shop</h2>
+      <ul>
+        <li>
+          <a href="/shop/">All designs</a>
+        </li>
+        <li>
+          <a href="/custom/">Request a custom piece</a>
+        </li>
+        <li>
+          <a href="/how-to-order/">How to order</a>
+        </li>
+        <li>
+          <a href="/story/">Our story</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="footer__h mono">Find us</h2>
+      <ul>
+        {channels.map((c) => (
+          <li>
+            {c.href ? (
+              <a href={c.href} target="_blank" rel="noopener">
+                {c.label}
+              </a>
+            ) : (
+              <span>
+                {c.label} <span class="mono muted">(link to come)</span>
+              </span>
+            )}
+          </li>
+        ))}
+        <li>At selected local craft fairs</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer__base mono muted">
+    <span>© {new Date().getFullYear()} BE JoFi</span>
+    <span>Handmade in Singapore</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: var(--space-section);
+    border-top: 2px solid var(--ink);
+    padding-block: 3rem 1.5rem;
+  }
+  .footer__inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .footer__brand {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    max-width: 30ch;
+  }
+  .footer__logo {
+    font-size: 2.5rem;
+  }
+  .footer__h {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .footer__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 720px) {
+    .footer__inner {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

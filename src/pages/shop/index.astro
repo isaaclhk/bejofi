@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { categories } from '../../data/site';
+
+const products = (await getCollection('products', ({ data }) => data.show)).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Shop"
+  description="All BE JoFi crochet designs: bags, pouches, bag charms, amigurumi and personalised gifts, each made to order."
+>
+  <section class="wrap shop">
+    <header class="shop__head">
+      <h1>Our designs</h1>
+      <p class="muted">
+        Every piece is made to order. Pick a design and your colours, then send us your order on WhatsApp.
+      </p>
+    </header>
+
+    <div class="filters" role="group" aria-label="Show">
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">
+        All
+      </button>
+      {categories.map((c) => (
+        <button type="button" class="filter" data-filter={c.id} aria-pressed="false">
+          {c.label}
+        </button>
+      ))}
+    </div>
+    <p class="count mono muted" aria-live="polite" data-count>
+      {products.length} designs
+    </p>
+
+    <div class="grid" data-grid>
+      {products.map((p, i) => (
+        <ProductCard product={p} index={i} />
+      ))}
+    </div>
+
+    <aside class="custom">
+      <div>
+        <h2>Don't see what you're after?</h2>
+        <p class="muted">Tell us what you have in mind and we'll make it for you.</p>
+      </div>
+      <a class="btn" href="/custom/">
+        Request a custom piece
+      </a>
+    </aside>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-grid] [data-category]');
+  const count = document.querySelector<HTMLElement>('[data-count]');
+
+  function apply(filter: string) {
+    let shown = 0;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cards.forEach((card) => {
+      const match = filter === 'all' || card.dataset.category === filter;
+      card.hidden = !match;
+      if (!match) return;
+      // Replay the rise-in for the cards that stay, in their new order.
+      card.style.setProperty('--i', String(shown % 4));
+      if (!reduce) {
+        card.classList.remove('is-in');
+        requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('is-in')));
+      }
+      shown++;
+    });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    if (count) count.textContent = `${shown} ${shown === 1 ? 'design' : 'designs'}`;
+    const url = new URL(location.href);
+    if (filter === 'all') url.searchParams.delete('c');
+    else url.searchParams.set('c', filter);
+    history.replaceState(null, '', url);
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? 'all')));
+  const initial = new URLSearchParams(location.search).get('c');
+  if (initial && [...buttons].some((b) => b.dataset.filter === initial)) apply(initial);
+</script>
+
+<style>
+  .shop {
+    padding-top: clamp(2rem, 5vw, 4rem);
+  }
+  .shop__head {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 48ch;
+    margin-bottom: 2rem;
+  }
+  .filters {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 4px;
+    margin: -4px -4px 0;
+    scrollbar-width: none;
+  }
+  .filter {
+    flex: none;
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--cotton);
+    color: var(--ink);
+    font: 600 var(--step--1) / 1 var(--font-body);
+    cursor: pointer;
+  }
+  .filter:hover {
+    border-color: var(--ink-soft);
+  }
+  .filter[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--cotton);
+  }
+  .count {
+    margin: 1rem 0 1.5rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.25rem 1.25rem;
+  }
+  .grid > :global([hidden]) {
+    display: none;
+  }
+  .custom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: var(--space-section);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+  }
+  .custom h2 {
+    font-size: var(--step-2);
+    margin-bottom: 0.4rem;
+  }
+  @media (max-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem 0.85rem;
+    }
+  }
+</style>

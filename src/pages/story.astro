@@ -1,0 +1,230 @@
+---
+import Base from '../layouts/Base.astro';
+import NameMorph from '../components/NameMorph.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { makers } from '../data/site';
+---
+
+<Base
+  title="Our story"
+  description="BE JoFi is four mothers of children with special needs who learned crochet together while waiting for their children at school."
+>
+  <article class="story">
+    <header class="wrap story__head">
+      <p class="mono muted">Our story</p>
+      <h1>A chance opportunity brought us together. A shared passion keeps us going.</h1>
+    </header>
+
+    <div class="wrap story__body">
+      <div class="prose">
+        <p data-reveal>
+          Before BE JoFi came to life, a group of mothers of children with special needs came together to learn crochet
+          while waiting for their children to finish school or their activities. What started as a simple hobby soon
+          became a way for us to bond, share our experiences and discover a common passion.
+        </p>
+        <p data-reveal>
+          Caring for our children comes with responsibilities that can make full-time employment challenging. Through BE
+          JoFi, we found an opportunity to put our time and creativity into something meaningful, while supporting one
+          another and exploring what we can achieve together.
+        </p>
+        <p data-reveal>
+          When the opportunity to participate in the MINDS Caregiver Marketplace came along, four of us decided to take
+          the next step together. We formed BE JoFi and took this opportunity to share our handmade creations with
+          others.
+        </p>
+
+        <blockquote class="quote" data-reveal>
+          <p>
+            “I discovered that crochet gives me a way to use my skills, be creative and earn while still being there for
+            my child.”
+          </p>
+          <footer class="mono">Esther</footer>
+        </blockquote>
+
+        <p data-reveal>
+          What started as a shared hobby has grown into a journey of friendship, creativity and purpose. Every handmade
+          piece carries the time, patience and care we put into our work. Through crochet, we found an opportunity to
+          learn together, support one another and create something meaningful with our own hands.
+        </p>
+        <p data-reveal>
+          Our journey may have started by chance, but our decision to continue is what keeps BE JoFi going. We may be
+          four different individuals, but we share a common desire to keep learning, creating and moving forward
+          together.
+        </p>
+      </div>
+
+      <aside class="side">
+        <Placeholder label="The four of us, or our hands at work" ratio="4 / 5" />
+      </aside>
+    </div>
+
+    <section class="name wrap" aria-labelledby="name-h">
+      <h2 id="name-h" class="name__h">
+        Our name
+      </h2>
+      <NameMorph />
+      <p class="name__text">
+        The name BE JoFi was formed from the first letters of our names, bringing the four of us together under one
+        identity. Beyond that, BE JoFi also carries the meaning of “Be Joyful”: a reminder to find joy in what we do, in
+        the things we create and in the journey we share together.
+      </p>
+      <ul class="makers">
+        {makers.map((m, i) => (
+          <li class="maker" data-reveal style={`--i: ${i}`}>
+            <span class:list={['maker__initial', m.colour]}>{m.initial}</span>
+            <span class="maker__name">{m.name ?? <span class="muted mono">Name to come</span>}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="wrap close">
+      <p class="close__line" data-reveal>
+        Every piece has a story. Every stitch has a purpose.
+      </p>
+      <p class="muted">This is BE JoFi: four mothers, one shared journey, creating with love, one stitch at a time.</p>
+      <div class="close__actions">
+        <a class="btn" href="/shop/">
+          Shop the designs
+        </a>
+        <a class="btn btn--ghost" href="/custom/">
+          Request a custom piece
+        </a>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .story__head {
+    display: grid;
+    gap: 1rem;
+    padding-block: clamp(2rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
+  }
+  .story__head h1 {
+    font-size: var(--step-3);
+    max-width: 22ch;
+  }
+  .story__body {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .prose {
+    display: grid;
+    gap: 1.25rem;
+    font-size: var(--step-1);
+    line-height: 1.65;
+    max-width: 62ch;
+  }
+  .quote {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+    border-left: 4px solid var(--raspberry);
+  }
+  .quote p {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--step-2);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .quote footer {
+    margin-top: 0.75rem;
+    color: var(--ink-soft);
+  }
+  .side {
+    position: sticky;
+    top: 92px;
+  }
+
+  .name {
+    margin-top: var(--space-section);
+    padding-block: clamp(3rem, 6vw, 5rem);
+    border-block: 2px solid var(--ink);
+    display: grid;
+    gap: 2rem;
+    overflow: hidden;
+  }
+  .name__h {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--ink-soft);
+  }
+  .name__text {
+    max-width: 60ch;
+    font-size: var(--step-1);
+  }
+  .makers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .maker {
+    display: grid;
+    gap: 0.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .maker__initial {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 3rem;
+    line-height: 1;
+  }
+  .maker__name {
+    font-weight: 600;
+  }
+  .marigold {
+    color: var(--marigold);
+  }
+  .raspberry {
+    color: var(--raspberry);
+  }
+  .teal {
+    color: var(--teal);
+  }
+  .leaf {
+    color: var(--leaf);
+  }
+
+  .close {
+    margin-top: var(--space-section);
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .close__line {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-3);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+  }
+  .close__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 860px) {
+    .story__body {
+      grid-template-columns: 1fr;
+    }
+    .side {
+      position: static;
+      order: -1;
+    }
+    .makers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

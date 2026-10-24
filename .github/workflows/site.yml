@@ -1,0 +1,43 @@
+# The admin saves to the `preview` branch. Netlify only builds `main`, so saving is free.
+# - Every save: check the site still builds, so mistakes show up before publishing.
+# - "Publish changes" in the admin: build again and, only if that works, move the
+#   changes to `main`, which Netlify then puts live (one deploy).
+name: Site
+
+on:
+  push:
+    branches: [preview]
+  repository_dispatch:
+    types: [sveltia-cms-publish]
+
+concurrency: site
+
+jobs:
+  check:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+
+  publish:
+    if: github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with: { ref: preview, fetch-depth: 0 }
+      # Bring in any code changes made on main since the last publish.
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-edit origin/main
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: git push origin HEAD:main HEAD:preview

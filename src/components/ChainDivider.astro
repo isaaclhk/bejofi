@@ -1,0 +1,39 @@
+---
+// A row of chain stitches between sections, the first stitch of any crochet piece.
+// Same stitch as the line in HowToOrder. It works itself across as it scrolls into view.
+---
+
+<div class="chain wrap" data-reveal aria-hidden="true">
+  <span class="chain__row"></span>
+</div>
+
+<style>
+  .chain {
+    margin-top: var(--space-section);
+  }
+  .chain__row {
+    display: block;
+    height: 10px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10' viewBox='0 0 22 10'%3E%3Cellipse cx='11' cy='5' rx='8.5' ry='3.6' fill='none' stroke='%2323203A' stroke-width='2'/%3E%3C/svg%3E")
+      left center / 22px 10px round no-repeat;
+    transform-origin: left;
+  }
+
+  /* Draw the row from left to right instead of the usual fade-up */
+  .chain[data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  :global(html.js) .chain[data-reveal] .chain__row {
+    transform: scaleX(0);
+    transition: transform 1400ms cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  :global(html.js) .chain[data-reveal].is-in .chain__row {
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .chain[data-reveal] .chain__row {
+      transform: none;
+    }
+  }
+</style>

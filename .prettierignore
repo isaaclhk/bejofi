@@ -1,0 +1,6 @@
+# Written by the admin; leave its formatting alone.
+src/content/
+src/data/*.json
+docs/
+.claude/
+package-lock.json

@@ -1,0 +1,37 @@
+---
+// Shows a product photo, or a labelled placeholder when there isn't one yet.
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+  image?: { src: string; alt: string };
+  fallback: string;
+  closeUp?: boolean;
+  eager?: boolean;
+  class?: string;
+}
+const { image, fallback, closeUp = false, eager = false, class: className } = Astro.props;
+---
+
+{image ? (
+  <img
+    class:list={['photo', className]}
+    src={image.src}
+    alt={image.alt}
+    width="800"
+    height="1000"
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+) : (
+  <Placeholder label={fallback} closeUp={closeUp} class={className} />
+)}
+
+<style>
+  .photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--stone);
+  }
+</style>
