@@ -71,7 +71,7 @@ import { makers } from '../data/site';
       <ul class="makers">
         {makers.map((m, i) => (
           <li class="maker" data-reveal style={`--i: ${i}`}>
-            <span class:list={['maker__initial', m.colour]}>{m.initial}</span>
+            <span class="maker__initial">{m.initial}</span>
             <span class="maker__name">{m.name ?? <span class="muted mono">Name to come</span>}</span>
           </li>
         ))}
@@ -121,7 +121,7 @@ import { makers } from '../data/site';
   .quote {
     margin: 1rem 0;
     padding-left: 1.5rem;
-    border-left: 4px solid var(--raspberry);
+    border-left: 4px solid var(--pink);
   }
   .quote p {
     font-family: var(--font-display);
@@ -177,21 +177,10 @@ import { makers } from '../data/site';
     font-weight: 800;
     font-size: 3rem;
     line-height: 1;
+    color: var(--pink-ink);
   }
   .maker__name {
     font-weight: 600;
-  }
-  .marigold {
-    color: var(--marigold);
-  }
-  .raspberry {
-    color: var(--raspberry);
-  }
-  .teal {
-    color: var(--teal);
-  }
-  .leaf {
-    color: var(--leaf);
   }
 
   .close {

@@ -2,17 +2,16 @@
 :root {
   /* Ground: plain white so product colours read true */
   --cotton: #ffffff;
-  --ink: #23203a;
-  --ink-soft: #57546b;
-  --line: #dedce3;
+  --ink: #1a171b;
+  --ink-soft: #5c5660;
+  --line: #e3dfe3;
   --stone: #f1f0ee;
   --stone-deep: #dcd9d3;
 
-  /* The four initials. Used only for the name and the makers, never behind products. */
-  --marigold: #c48600;
-  --raspberry: #c8325f;
-  --teal: #0e7377;
-  --leaf: #4e9a35;
+  /* From the logo. --pink is the badge's own pink, for shapes; --pink-ink is a
+     deeper shade that reads as text on white. Never behind products. */
+  --pink: #e871bb;
+  --pink-ink: #c93c8f;
 
   --font-display: 'Funnel Display', 'Avenir Next', system-ui, sans-serif;
   --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
@@ -96,7 +95,7 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid var(--teal);
+  outline: 3px solid var(--pink-ink);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -149,8 +148,8 @@ p {
 }
 
 .btn:hover {
-  background: #3a3658;
-  border-color: #3a3658;
+  background: #3a353c;
+  border-color: #3a353c;
 }
 
 .btn--ghost {
@@ -214,7 +213,7 @@ fieldset.field {
 
 .input:focus-visible {
   outline-offset: 1px;
-  border-color: var(--teal);
+  border-color: var(--pink-ink);
 }
 
 textarea.input {
@@ -268,12 +267,12 @@ select.input {
 }
 
 .chips input:focus-visible + label {
-  outline: 3px solid var(--teal);
+  outline: 3px solid var(--pink-ink);
   outline-offset: 2px;
 }
 
 .error {
-  color: var(--raspberry);
+  color: var(--pink-ink);
   font-weight: 600;
   font-size: var(--step--1);
 }

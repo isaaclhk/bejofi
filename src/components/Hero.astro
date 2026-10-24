@@ -3,11 +3,11 @@
 import Placeholder from './Placeholder.astro';
 
 const slides = [
-  { word: 'bags', category: 'bags', label: 'Bags', colour: 'marigold' },
-  { word: 'pouches', category: 'pouches', label: 'Pouches', colour: 'raspberry' },
-  { word: 'bag charms', category: 'bag-charms', label: 'Bag charms', colour: 'teal' },
-  { word: 'little friends', category: 'amigurumi', label: 'Amigurumi', colour: 'leaf' },
-  { word: 'gifts', category: 'personalised', label: 'Personalised gifts', colour: 'marigold' },
+  { word: 'bags', category: 'bags', label: 'Bags' },
+  { word: 'pouches', category: 'pouches', label: 'Pouches' },
+  { word: 'bag charms', category: 'bag-charms', label: 'Bag charms' },
+  { word: 'little friends', category: 'amigurumi', label: 'Amigurumi' },
+  { word: 'gifts', category: 'personalised', label: 'Personalised gifts' },
 ];
 ---
 
@@ -23,7 +23,7 @@ const slides = [
         </span>
         <span class="words rise" style="--i: 1">
           {slides.map((s, i) => (
-            <span class:list={['word', s.colour, { 'is-active': i === 0 }]} data-word>
+            <span class:list={['word', { 'is-active': i === 0 }]} data-word>
               {s.word}
             </span>
           ))}
@@ -234,17 +234,8 @@ const slides = [
     opacity: 0;
     transform: translateY(-100%);
   }
-  .marigold {
-    color: var(--marigold);
-  }
-  .raspberry {
-    color: var(--raspberry);
-  }
-  .teal {
-    color: var(--teal);
-  }
-  .leaf {
-    color: var(--leaf);
+  .word {
+    color: var(--pink-ink);
   }
 
   .hero__lead {
