@@ -33,12 +33,11 @@ export const site = {
 export const fairs = settings.fairs;
 
 // The four initials in the name, each in its own colour (see global.css).
-// TODO: add the other members' names when they're happy to be named.
 export const makers = [
-  { initial: 'B', colour: 'saffron', name: null },
+  { initial: 'B', colour: 'saffron', name: 'Brenda' },
   { initial: 'E', colour: 'pink-ink', name: 'Esther' },
-  { initial: 'J', colour: 'teal', name: null },
-  { initial: 'F', colour: 'violet', name: null },
+  { initial: 'J', colour: 'teal', name: 'Joyce' },
+  { initial: 'F', colour: 'violet', name: 'Fiona' },
 ] as const;
 
 export const categories = [
