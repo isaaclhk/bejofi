@@ -7,6 +7,8 @@ images:
     alt: "Six velvet crochet scrunchies in pastel and deep colours"
   - src: /products/velvet-scrunchie-2.webp
     alt: "Six velvet scrunchies in clear bags with Thank you stickers"
+  - src: /products/velvet-scrunchie-3.webp
+    alt: "Blue, dusty pink and red velvet scrunchies beside a crochet hook"
 order: 40
 ---
 
