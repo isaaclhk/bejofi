@@ -6,7 +6,7 @@ images:
   - src: /products/fish-keychain.webp
     alt: "Eight colourful crochet fish keychains with silver clasps in two rows"
   - src: /products/fish-keychain-2.webp
-    alt: "Blue, pink and orange crochet fish keychains clipped to a canvas tote with keys"
+    alt: "Blue, pink and orange crochet fish keychains clipped to a ring on a canvas tote handle"
 order: 30
 ---
 
