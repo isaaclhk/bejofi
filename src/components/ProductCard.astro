@@ -17,7 +17,9 @@ const singular = categories.find((c) => c.id === p.category)?.singular ?? 'Piece
   <a class="card__link" href={`/shop/${product.id}/`}>
     <div class="card__media">
       <ProductImage image={p.images[0]} fallback={`${singular}, front`} />
-      <ProductImage class="card__alt" image={p.images[1]} fallback={`${singular}, stitch close-up`} closeUp />
+      {(p.images.length === 0 || p.images[1]) && (
+        <ProductImage class="card__alt" image={p.images[1]} fallback={`${singular}, stitch close-up`} closeUp />
+      )}
       {p.example && <span class="tag mono">Example</span>}
     </div>
     <h3 class="card__title">{p.title}</h3>

@@ -36,11 +36,15 @@ const specs = [
   { label: 'Care', value: p.details.care },
   { label: 'Making time', value: p.makingTime },
 ];
-const gallery = [
-  { image: p.images[0], label: `${singular}, front` },
-  { image: p.images[1], label: `${singular}, stitch close-up`, closeUp: true },
-  { image: p.images[2], label: `${singular}, in use` },
-];
+// With real photos, show just those; with none yet, show labelled placeholders for the shots to take.
+const gallery =
+  p.images.length > 0
+    ? p.images.map((image) => ({ image, label: '', closeUp: false }))
+    : [
+        { image: undefined, label: `${singular}, front`, closeUp: false },
+        { image: undefined, label: `${singular}, stitch close-up`, closeUp: true },
+        { image: undefined, label: `${singular}, in use`, closeUp: false },
+      ];
 ---
 
 <Base title={p.title} description={p.summary}>
@@ -52,11 +56,13 @@ const gallery = [
     <article class="product">
       <div class="gallery">
         <ProductImage image={gallery[0].image} fallback={gallery[0].label} eager />
-        <div class="gallery__more">
-          {gallery.slice(1).map((g) => (
-            <ProductImage image={g.image} fallback={g.label} closeUp={g.closeUp} />
-          ))}
-        </div>
+        {gallery.length > 1 && (
+          <div class="gallery__more">
+            {gallery.slice(1).map((g) => (
+              <ProductImage image={g.image} fallback={g.label} closeUp={g.closeUp} />
+            ))}
+          </div>
+        )}
       </div>
 
       <div class="info">
