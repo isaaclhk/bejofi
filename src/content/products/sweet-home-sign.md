@@ -4,7 +4,7 @@ category: home
 summary: "A knitted-cord Sweet Home sign for your wall."
 images:
   - src: /products/sweet-home-sign.webp
-    alt: "Knitted-cord Sweet Home wall sign hung above a light oak console table in a hallway"
+    alt: "Knitted-cord Sweet Home wall sign: a cream house with a heart, Sweet in red and Home in blue"
 order: 60
 ---
 
