@@ -14,6 +14,16 @@ import { whatsappLink, greeting } from '../lib/whatsapp';
 const products = (await getCollection('products', ({ data }) => data.show)).sort((a, b) => a.data.order - b.data.order);
 const limited = products.filter((p) => p.data.limited);
 const featured = products.slice(0, 4);
+// Photo for each category tile; the label beside it names it, so the image itself is decorative.
+const tiles: Record<string, string> = {
+  bags: '/home/tile-bags.webp',
+  pouches: '/home/tile-pouches.webp',
+  'bag-charms': '/home/tile-bag-charms.webp',
+  accessories: '/home/tile-accessories.webp',
+  amigurumi: '/home/tile-amigurumi.webp',
+  home: '/home/tile-home.webp',
+  personalised: '/home/tile-personalised.webp',
+};
 ---
 
 <Base>
@@ -62,7 +72,19 @@ const featured = products.slice(0, 4);
       {categories.map((c, i) => (
         <li data-reveal style={`--i: ${i}`}>
           <a class="cat" href={`/shop/?c=${c.id}`}>
-            <Placeholder label={c.label} ratio="1 / 1" />
+            {tiles[c.id] ? (
+              <img
+                class="cat__photo"
+                src={tiles[c.id]}
+                alt=""
+                width="800"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <Placeholder label={c.label} ratio="1 / 1" />
+            )}
             <span class="cat__label">
               {c.label}{' '}
               <span class="arrow" aria-hidden="true">
@@ -249,9 +271,14 @@ const featured = products.slice(0, 4);
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1rem;
+    --per-row: 4;
+  }
+  .cats li {
+    flex: 0 0 calc((100% - (var(--per-row) - 1) * 1rem) / var(--per-row));
   }
   .cat {
     display: grid;
@@ -261,15 +288,26 @@ const featured = products.slice(0, 4);
   .cat__label {
     font-weight: 600;
   }
-  .cat > :global(.ph) {
+  .cat__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--stone);
+  }
+  .cat > :global(.ph),
+  .cat > .cat__photo {
     transition:
       transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1),
       border-radius 500ms ease;
   }
-  .cat:hover > :global(.ph) {
+  .cat:hover > :global(.ph),
+  .cat:hover > .cat__photo {
     transform: rotate(-2deg) scale(1.03);
   }
-  .cats li:nth-child(even) .cat:hover > :global(.ph) {
+  .cats li:nth-child(even) .cat:hover > :global(.ph),
+  .cats li:nth-child(even) .cat:hover > .cat__photo {
     transform: rotate(2deg) scale(1.03);
   }
 
@@ -339,7 +377,7 @@ const featured = products.slice(0, 4);
 
   @media (max-width: 1000px) {
     .cats {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      --per-row: 3;
     }
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -351,7 +389,7 @@ const featured = products.slice(0, 4);
       grid-template-columns: 1fr;
     }
     .cats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      --per-row: 2;
     }
     .grid {
       gap: 1.75rem 0.85rem;

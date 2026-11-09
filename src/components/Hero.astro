@@ -1,13 +1,41 @@
 ---
 // Home hero: the headline word and the photo cycle together through what we make.
-import Placeholder from './Placeholder.astro';
-
 const slides = [
-  { word: 'bags', category: 'bags', label: 'Bags' },
-  { word: 'pouches', category: 'pouches', label: 'Pouches' },
-  { word: 'bag charms', category: 'bag-charms', label: 'Bag charms' },
-  { word: 'little friends', category: 'amigurumi', label: 'Amigurumi' },
-  { word: 'gifts', category: 'personalised', label: 'Personalised gifts' },
+  {
+    word: 'bags',
+    category: 'bags',
+    label: 'Bags',
+    src: '/products/beige-mesh-shoulder-bag.webp',
+    alt: 'Beige crochet mesh shoulder bag worn on the shoulder',
+  },
+  {
+    word: 'pouches',
+    category: 'pouches',
+    label: 'Pouches',
+    src: '/products/mesh-drawstring-bag.webp',
+    alt: 'Crochet mesh drawstring bags in several colours on a sunlit floor',
+  },
+  {
+    word: 'bag charms',
+    category: 'bag-charms',
+    label: 'Bag charms',
+    src: '/products/whale-keychain.webp',
+    alt: 'Crochet whale keychains clipped to a canvas tote',
+  },
+  {
+    word: 'little friends',
+    category: 'amigurumi',
+    label: 'Amigurumi',
+    src: '/products/christmas-baubles.webp',
+    alt: 'Crochet penguin and reindeer Christmas baubles',
+  },
+  {
+    word: 'gifts',
+    category: 'personalised',
+    label: 'Personalised gifts',
+    src: '/products/yarn-rose-bouquet.webp',
+    alt: 'Bouquet of knitted-cord roses wrapped in kraft paper',
+  },
 ];
 ---
 
@@ -62,7 +90,15 @@ const slides = [
           tabindex={i === 0 ? undefined : -1}
           aria-hidden={i === 0 ? undefined : 'true'}
         >
-          <Placeholder label={`${s.label} · styled shot`} />
+          <img
+            class="slide__photo"
+            src={s.src}
+            alt={s.alt}
+            width="1200"
+            height="1500"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
           <span class="slide__chip">
             See {s.label.toLowerCase()}{' '}
             <span class="arrow" aria-hidden="true">
@@ -287,6 +323,13 @@ const slides = [
     opacity: 1;
     transform: none;
     pointer-events: auto;
+  }
+  .slide__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: var(--stone);
   }
   .slide__chip {
     position: absolute;
