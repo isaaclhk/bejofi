@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import NameMorph from '../components/NameMorph.astro';
-import Placeholder from '../components/Placeholder.astro';
 import { makers } from '../data/site';
 ---
 
@@ -14,6 +13,17 @@ import { makers } from '../data/site';
       <p class="mono muted">Our story</p>
       <h1>A chance opportunity brought us together. A shared passion keeps us going.</h1>
     </header>
+
+    <figure class="wrap story__photo">
+      <img
+        src="/story/maker.webp"
+        alt="A BE JoFi maker smiling as she crochets in an armchair, with her finished crochet pieces on the table beside her"
+        width="1600"
+        height="898"
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
 
     <div class="wrap story__body">
       <div class="prose">
@@ -54,7 +64,15 @@ import { makers } from '../data/site';
       </div>
 
       <aside class="side">
-        <Placeholder label="The four of us, or our hands at work" ratio="4 / 5" />
+        <img
+          class="side__photo"
+          src="/story/hands.webp"
+          alt="Hands crocheting with purple cotton yarn"
+          width="718"
+          height="898"
+          loading="lazy"
+          decoding="async"
+        />
       </aside>
     </div>
 
@@ -106,6 +124,17 @@ import { makers } from '../data/site';
   .story__head h1 {
     font-size: var(--step-3);
     max-width: 22ch;
+  }
+  .story__photo {
+    margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  }
+  .story__photo img,
+  .side__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    background: var(--stone);
   }
   .story__body {
     display: grid;
