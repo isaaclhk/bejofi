@@ -1,6 +1,6 @@
 ---
 title: Cable organiser
-category: accessories
+category: home
 summary: "A crochet tie that keeps your charging cable tidy."
 images:
   - src: /products/cable-organiser.webp

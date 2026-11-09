@@ -1,6 +1,6 @@
 ---
 title: Pastel bandana
-category: accessories
+category: wearables
 summary: "A pastel crochet bandana with a scalloped edge."
 images:
   - src: /products/pastel-bandana.webp

@@ -1,6 +1,6 @@
 ---
 title: Christmas tree card
-category: gifts
+category: seasonal
 summary: "A merry christmas card with a knitted-cord tree."
 limited: Limited edition · order-by date to confirm
 images:

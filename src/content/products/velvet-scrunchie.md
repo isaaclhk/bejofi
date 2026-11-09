@@ -1,6 +1,6 @@
 ---
 title: Velvet scrunchie
-category: accessories
+category: wearables
 summary: "A soft velvet-yarn scrunchie that's gentle on hair."
 images:
   - src: /products/velvet-scrunchie.webp

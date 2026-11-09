@@ -18,9 +18,10 @@ const featured = products.slice(0, 4);
 const tiles: Record<string, string> = {
   bags: '/home/tile-bags.webp',
   'bag-charms': '/home/tile-bag-charms.webp',
-  accessories: '/home/tile-accessories.webp',
-  home: '/home/tile-home.webp',
+  wearables: '/home/tile-wearables.webp',
+  seasonal: '/home/tile-seasonal.webp',
   gifts: '/home/tile-gifts.webp',
+  home: '/home/tile-home.webp',
 };
 ---
 
@@ -270,7 +271,7 @@ const tiles: Record<string, string> = {
     flex-wrap: wrap;
     justify-content: center;
     gap: 1rem;
-    --per-row: 5;
+    --per-row: 3;
   }
   .cats li {
     flex: 0 0 calc((100% - (var(--per-row) - 1) * 1rem) / var(--per-row));

@@ -1,6 +1,6 @@
 ---
 title: Christmas baubles
-category: home
+category: seasonal
 summary: "Crochet baubles for the tree, on their own or as a gift box of four."
 limited: Limited edition · order-by date to confirm
 images:

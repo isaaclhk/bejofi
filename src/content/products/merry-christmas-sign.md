@@ -1,6 +1,6 @@
 ---
 title: Merry Christmas sign
-category: home
+category: seasonal
 summary: "A red knitted-cord Merry Christmas sign."
 limited: Limited edition · order-by date to confirm
 images:
