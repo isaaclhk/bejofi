@@ -1,0 +1,13 @@
+---
+title: Name tote
+category: personalised
+summary: "A jute tote with a name of your choice."
+personalisable: true
+personalisationNote: Add a name or short word
+images:
+  - src: /products/name-tote.webp
+    alt: "Jute tote with the word chope in green knitted cord"
+order: 4
+---
+
+A sturdy jute tote with a name or word spelled out in knitted cord. Pick the word and the colour.

@@ -41,6 +41,6 @@ Photos uploaded in the admin are shrunk and saved as WebP in `public/products/` 
 
 ## Still to fill in
 
-- In the admin: the WhatsApp number, Instagram and Facebook links, delivery details, craft fairs, real products and real yarn colours (then turn off "These are placeholder colours" and delete the example products).
+- In the admin: the WhatsApp number, Instagram and Facebook links, delivery details, craft fairs, prices, making times, yarn and sizes for each product, and real yarn colours (then turn off "These are placeholder colours").
 - In `src/data/site.ts`: `makers`, the other three members' names, if they'd like to be named.
-- Photos for the home page hero, the five categories and the Our story page are placeholders in `src/pages/index.astro` and `src/pages/story.astro`.
+- The Our story photo is still a placeholder in `src/pages/story.astro`. The home page hero uses product photos (`src/components/Hero.astro`) and the category tiles use `public/home/`.
