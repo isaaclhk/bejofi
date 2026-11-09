@@ -1,6 +1,6 @@
 ---
 title: Fish-face drawstring pouch
-category: pouches
+category: bags
 summary: "A cheeky fish-face pouch with two little charms."
 images:
   - src: /products/fish-face-drawstring-pouch.webp

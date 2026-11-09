@@ -1,6 +1,6 @@
 ---
 title: Mesh drawstring bag
-category: pouches
+category: bags
 summary: "A small mesh drawstring bag in your choice of colour."
 images:
   - src: /products/mesh-drawstring-bag.webp

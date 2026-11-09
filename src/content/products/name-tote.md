@@ -1,6 +1,6 @@
 ---
 title: Name tote
-category: personalised
+category: gifts
 summary: "A jute tote with a name of your choice."
 personalisable: true
 personalisationNote: Add a name or short word

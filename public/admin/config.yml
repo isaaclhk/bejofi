@@ -52,13 +52,11 @@ collections:
         label: Category
         widget: select
         options:
-          - { label: Bags, value: bags }
-          - { label: Pouches, value: pouches }
+          - { label: Bags & pouches, value: bags }
           - { label: Bag charms, value: bag-charms }
           - { label: Accessories, value: accessories }
-          - { label: Amigurumi, value: amigurumi }
           - { label: Home & seasonal, value: home }
-          - { label: Personalised gifts, value: personalised }
+          - { label: Gifts, value: gifts }
       - { name: summary, label: Short description, hint: 'One sentence, shown on the shop page.' }
       - name: show
         label: Show on site

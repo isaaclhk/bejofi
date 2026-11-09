@@ -9,7 +9,8 @@ const products = await getCollection('products', ({ data }) => data.show);
 const productMap = Object.fromEntries(products.map((p) => [p.id, { title: p.data.title, category: p.data.category }]));
 
 const types = [
-  ...categories.filter((c) => c.id !== 'personalised').map((c) => ({ id: c.id, label: c.singular })),
+  ...categories.filter((c) => c.id !== 'gifts').map((c) => ({ id: c.id, label: c.singular })),
+  { id: 'amigurumi', label: 'Amigurumi (soft toy)' },
   { id: 'other', label: 'Something else' },
 ];
 const occasions = [

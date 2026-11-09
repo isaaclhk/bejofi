@@ -1,6 +1,6 @@
 ---
 title: Flap pouch
-category: pouches
+category: bags
 summary: "A small flap pouch with a button closure, about 16 × 8 cm."
 details:
   size: About 16 × 8 cm

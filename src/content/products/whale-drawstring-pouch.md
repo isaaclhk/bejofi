@@ -1,6 +1,6 @@
 ---
 title: Whale drawstring pouch
-category: pouches
+category: bags
 summary: "A little whale that holds your bits and pieces."
 images:
   - src: /products/whale-drawstring-pouch.webp

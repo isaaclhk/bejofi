@@ -23,7 +23,7 @@ const settings = z
 export const site = {
   name: 'BE JoFi',
   description:
-    'Handmade crochet bags, pouches, bag charms, accessories, amigurumi, home decor and personalised gifts, made to order by four mothers in Singapore.',
+    'Handmade crochet bags, pouches, bag charms, accessories, home decor and gifts, made to order by four mothers in Singapore.',
   whatsappNumber: settings.whatsappNumber,
   instagram: settings.instagram,
   facebook: settings.facebook,
@@ -42,13 +42,11 @@ export const makers = [
 ] as const;
 
 export const categories = [
-  { id: 'bags', label: 'Bags', singular: 'Bag' },
-  { id: 'pouches', label: 'Pouches', singular: 'Pouch' },
+  { id: 'bags', label: 'Bags & pouches', singular: 'Bag or pouch' },
   { id: 'bag-charms', label: 'Bag charms', singular: 'Bag charm' },
   { id: 'accessories', label: 'Accessories', singular: 'Accessory' },
-  { id: 'amigurumi', label: 'Amigurumi', singular: 'Amigurumi' },
   { id: 'home', label: 'Home & seasonal', singular: 'Home piece' },
-  { id: 'personalised', label: 'Personalised gifts', singular: 'Personalised gift' },
+  { id: 'gifts', label: 'Gifts', singular: 'Gift' },
 ] as const;
 
 export type CategoryId = (typeof categories)[number]['id'];

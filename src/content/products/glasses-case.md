@@ -1,6 +1,6 @@
 ---
 title: Glasses case
-category: pouches
+category: bags
 summary: "A soft crochet case that keeps your glasses safe."
 images:
   - src: /products/glasses-case.webp

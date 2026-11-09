@@ -1,6 +1,6 @@
 ---
 title: Yarn rose bouquet
-category: personalised
+category: gifts
 summary: "A bouquet of roses that never wilts."
 images:
   - src: /products/yarn-rose-bouquet.webp

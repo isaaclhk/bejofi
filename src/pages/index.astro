@@ -17,12 +17,10 @@ const featured = products.slice(0, 4);
 // Photo for each category tile; the label beside it names it, so the image itself is decorative.
 const tiles: Record<string, string> = {
   bags: '/home/tile-bags.webp',
-  pouches: '/home/tile-pouches.webp',
   'bag-charms': '/home/tile-bag-charms.webp',
   accessories: '/home/tile-accessories.webp',
-  amigurumi: '/home/tile-amigurumi.webp',
   home: '/home/tile-home.webp',
-  personalised: '/home/tile-personalised.webp',
+  gifts: '/home/tile-gifts.webp',
 };
 ---
 
@@ -38,8 +36,7 @@ const tiles: Record<string, string> = {
       <span class="way__eyebrow mono">From our designs</span>
       <h3 class="way__title">Choose a design</h3>
       <p class="muted">
-        Bags, pouches, bag charms, accessories, amigurumi, home decor and gifts. Pick your colours and we make it for
-        you.
+        Bags, pouches, bag charms, accessories, home decor and gifts. Pick your colours and we make it for you.
       </p>
       <span class="way__go">
         Shop the designs{' '}
@@ -275,7 +272,7 @@ const tiles: Record<string, string> = {
     flex-wrap: wrap;
     justify-content: center;
     gap: 1rem;
-    --per-row: 4;
+    --per-row: 5;
   }
   .cats li {
     flex: 0 0 calc((100% - (var(--per-row) - 1) * 1rem) / var(--per-row));
