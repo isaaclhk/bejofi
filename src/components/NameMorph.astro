@@ -1,25 +1,26 @@
 ---
-// The signature moment: "BE JoFi" re-spells itself as "Be Joyful" when it scrolls into view.
+// The signature moment: "BE JoFi" re-spells itself as "Be Joyful" when it scrolls into view,
+// holds for a moment, then spells itself back.
 // Without JavaScript, or with reduced motion, both names are shown side by side instead.
 ---
 
 <p class="name" aria-label="BE JoFi, which reads Be Joyful">
   <span class="morph" aria-hidden="true" data-morph>
     <span class="b">B</span>
-    <span class="sw e" style="--d: 0ms">
+    <span class="sw e" style="--d: 0ms; --r: 420ms">
       <span class="from">E</span>
       <span class="to">e</span>
     </span>
     &nbsp;<span class="j">J</span>o
-    <span class="sw grow" style="--d: 180ms">
+    <span class="sw grow" style="--d: 180ms; --r: 240ms">
       <span class="from"></span>
       <span class="to">y</span>
     </span>
-    <span class="sw f" style="--d: 300ms">
+    <span class="sw f" style="--d: 300ms; --r: 120ms">
       <span class="from">F</span>
       <span class="to">f</span>
     </span>
-    <span class="sw" style="--d: 420ms">
+    <span class="sw" style="--d: 420ms; --r: 0ms">
       <span class="from">i</span>
       <span class="to">ul</span>
     </span>
@@ -41,11 +42,21 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll<HTMLElement>('[data-morph]').forEach((el) => {
     if (reduce.matches) return;
+    let timers: number[] = [];
+    // BE JoFi -> Be Joyful, hold, then back to BE JoFi.
+    const play = () => {
+      timers.forEach(clearTimeout);
+      el.classList.remove('is-joyful');
+      timers = [
+        window.setTimeout(() => el.classList.add('is-joyful'), 500),
+        window.setTimeout(() => el.classList.remove('is-joyful'), 500 + 1100 + 2200),
+      ];
+    };
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
-          setTimeout(() => el.classList.add('is-joyful'), 500);
+          play();
           io.disconnect();
         }
       },
@@ -53,10 +64,7 @@
     );
     io.observe(el);
     // Tap or click to say it again.
-    el.parentElement?.addEventListener('click', () => {
-      el.classList.remove('is-joyful');
-      setTimeout(() => el.classList.add('is-joyful'), 700);
-    });
+    el.parentElement?.addEventListener('click', play);
   });
 </script>
 
@@ -118,16 +126,22 @@
   }
 
   /* Each changing letter holds its "from" and "to" versions side by side;
-     the grid columns slide from showing one to the other. */
+     the grid columns slide from showing one to the other. Letters change
+     left to right on the way to "Be Joyful" (--d) and right to left on the
+     way back (--r). */
   .sw {
     display: inline-grid;
     grid-template-columns: 1fr 0fr;
-    transition: grid-template-columns 700ms cubic-bezier(0.6, 0, 0.2, 1) var(--d, 0ms);
+    transition: grid-template-columns 700ms cubic-bezier(0.6, 0, 0.2, 1) var(--r, 0ms);
   }
   .sw > span {
     min-width: 0;
     clip-path: inset(-50% 0);
-    transition: opacity 500ms ease var(--d, 0ms);
+    transition: opacity 500ms ease var(--r, 0ms);
+  }
+  .is-joyful .sw,
+  .is-joyful .sw > span {
+    transition-delay: var(--d, 0ms);
   }
   .sw .to {
     opacity: 0;
