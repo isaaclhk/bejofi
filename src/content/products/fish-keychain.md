@@ -4,7 +4,9 @@ category: bag-charms
 summary: "A colourful crochet fish on a clip."
 images:
   - src: /products/fish-keychain.webp
-    alt: "Eight colourful crochet fish keychains laid on a grill"
+    alt: "Eight colourful crochet fish keychains with silver clasps in two rows"
+  - src: /products/fish-keychain-2.webp
+    alt: "Blue, pink and orange crochet fish keychains clipped to a canvas tote with keys"
 order: 30
 ---
 
