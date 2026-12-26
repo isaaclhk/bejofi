@@ -16,6 +16,8 @@ const products = defineCollection({
     personalisable: z.boolean().default(false),
     // e.g. "Add a name, up to 10 letters"
     personalisationNote: z.string().optional(),
+    // Codes from the yarn chart (src/data/yarns.json) this piece comes in. Empty means all of them.
+    colours: z.array(z.string()).default([]),
     // For limited editions, when ordering closes, e.g. "Order by 31 December".
     limited: z.string().optional(),
     details: z

@@ -8,7 +8,7 @@ import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
 import YarnPicker from '../../components/YarnPicker.astro';
 import { categories, categoryLabel, formatPrice, site } from '../../data/site';
 import { whatsappLink, greeting } from '../../lib/whatsapp';
-import { yarnColours } from '../../data/yarns';
+import { coloursFor } from '../../data/yarns';
 
 export async function getStaticPaths() {
   const products = await getCollection('products', ({ data }) => data.show);
@@ -29,6 +29,9 @@ const related = (await getCollection('products', ({ data }) => data.show))
 
 const price = formatPrice(p.price);
 const baseMessage = `${greeting} I'd like to order:\n${p.title}${p.price == null ? '' : ` (${price})`}`;
+
+const colours = coloursFor(p.colours);
+const exampleColour = colours.find((c) => !c.out);
 
 const specs = [
   { label: 'Fibre', value: p.details.fibre },
@@ -90,9 +93,9 @@ const gallery =
               id="colour"
               name="colour"
               type="text"
-              placeholder={yarnColours[0] ? `e.g. ${yarnColours[0].code} ${yarnColours[0].name}` : undefined}
+              placeholder={exampleColour ? `e.g. ${exampleColour.code} ${exampleColour.name}` : undefined}
             />
-            <YarnPicker target="colour" />
+            <YarnPicker target="colour" colours={colours} />
             <span class="hint">Not sure yet? Leave it blank and we can choose together in the chat.</span>
           </div>
 

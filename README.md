@@ -23,6 +23,7 @@ The makers edit products, yarn colours and shop details at `/admin/` ([Sveltia C
 - After each save, GitHub checks that the site still builds (`.github/workflows/site.yml`).
 - The admin's **Publish changes** button builds once more and, only if that works, moves everything to `main`. Netlify then makes one production deploy. If the build fails, nothing goes live and GitHub emails whoever pressed the button.
 - **Show on site**, on each product, hides a piece without deleting it.
+- **Available colours**, on each product, picks which shades from the yarn chart customers are offered. Left blank, they see them all.
 
 What's behind the forms:
 

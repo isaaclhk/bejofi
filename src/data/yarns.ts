@@ -27,3 +27,10 @@ const yarns = schema.parse(data);
 export type YarnColour = (typeof yarns.colours)[number];
 export const yarnsAreExamples = yarns.examples;
 export const yarnColours: YarnColour[] = yarns.colours;
+
+// The shades a product comes in, in chart order; all of them if it doesn't list any.
+// Codes no longer on the chart are skipped, so removing a colour there never breaks a product.
+export function coloursFor(codes: string[]): YarnColour[] {
+  const listed = yarnColours.filter((c) => codes.includes(c.code));
+  return listed.length > 0 ? listed : yarnColours;
+}

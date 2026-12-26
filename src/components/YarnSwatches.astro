@@ -2,17 +2,18 @@
 // Our yarn colours as a shade card. Each shade shows a photo of the yarn, or until
 // there is one, a band of yarn wound round a card in that colour.
 // With `pickable`, each shade is a button that YarnPicker uses to add its code to a field.
-import { yarnColours } from '../data/yarns';
+import { yarnColours, type YarnColour } from '../data/yarns';
 
 interface Props {
   pickable?: boolean;
+  colours?: YarnColour[];
 }
-const { pickable = false } = Astro.props;
+const { pickable = false, colours = yarnColours } = Astro.props;
 const Tag = pickable ? 'button' : 'div';
 ---
 
 <ul class="swatches" role="list">
-  {yarnColours.map((c) => (
+  {colours.map((c) => (
     <li>
       <Tag
         class:list={['swatch', { 'swatch--out': c.out }]}

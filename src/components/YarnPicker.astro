@@ -1,33 +1,35 @@
 ---
 // "See our yarn colours" button and the panel it opens. Tapping a colour adds its code
 // to the colour field (`target` is that field's id), tapping again takes it out.
+// Pass `colours` to show only the shades a product comes in.
 // Customers can still type anything; the chat is where colours get settled.
 import YarnSwatches from './YarnSwatches.astro';
-import { yarnColours } from '../data/yarns';
+import { yarnColours, type YarnColour } from '../data/yarns';
 
 interface Props {
   target: string;
-  label?: string;
+  colours?: YarnColour[];
 }
-const { target, label = 'See our yarn colours' } = Astro.props;
+const { target, colours = yarnColours } = Astro.props;
+const someOnly = colours.length < yarnColours.length;
 ---
 
 <div class="picker" data-picker data-target={target}>
   <button type="button" class="picker__open" data-open>
     <span class="picker__dots" aria-hidden="true">
-      {yarnColours
+      {colours
         .filter((c) => !c.out)
         .slice(0, 4)
         .map((c) => (
           <span style={`background: ${c.hex}`} />
         ))}
     </span>
-    {label}
+    {someOnly ? 'See the colours for this piece' : 'See our yarn colours'}
   </button>
 
   <dialog class="sheet" aria-labelledby={`${target}-sheet-h`}>
     <div class="sheet__head">
-      <h2 id={`${target}-sheet-h`}>Yarn colours</h2>
+      <h2 id={`${target}-sheet-h`}>{someOnly ? 'Colours for this piece' : 'Yarn colours'}</h2>
       <button type="button" class="sheet__close" data-close aria-label="Close" autofocus>
         ×
       </button>
@@ -36,13 +38,15 @@ const { target, label = 'See our yarn colours' } = Astro.props;
       Tap the colours you like to add their codes to your order. We'll help you finish choosing on WhatsApp.
     </p>
     <div class="sheet__body">
-      <YarnSwatches pickable />
+      <YarnSwatches pickable colours={colours} />
     </div>
     <div class="sheet__foot">
-      <a href="/colours/" class="sheet__all">
-        All yarn colours
-      </a>
-      <button type="button" class="btn" data-close>
+      {!someOnly && (
+        <a href="/colours/" class="sheet__all">
+          All yarn colours
+        </a>
+      )}
+      <button type="button" class="btn sheet__done" data-close>
         Done
       </button>
     </div>
@@ -198,6 +202,10 @@ const { target, label = 'See our yarn colours' } = Astro.props;
   .sheet__all {
     font-weight: 600;
     font-size: var(--step--1);
+  }
+
+  .sheet__done {
+    margin-left: auto;
   }
 
   @media (max-width: 640px) {

@@ -80,6 +80,17 @@ collections:
           required: false,
           hint: "When ordering closes, e.g. Order by 31 December. Leave blank if it isn't limited.",
         }
+      - name: colours
+        label: Available colours
+        widget: relation
+        collection: shop
+        file: colours
+        value_field: 'colours.*.code'
+        display_fields: ['colours.*.code', 'colours.*.name']
+        search_fields: ['colours.*.code', 'colours.*.name']
+        multiple: true
+        required: false
+        hint: The colours customers can pick for this piece. Leave blank to offer every colour in Yarn colours.
       - { name: personalisable, label: Can be personalised, widget: boolean, default: false }
       - {
           name: personalisationNote,
