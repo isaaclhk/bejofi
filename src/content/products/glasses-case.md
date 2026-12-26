@@ -3,8 +3,6 @@ title: Glasses case
 category: bags
 summary: A soft crochet case that keeps your glasses safe.
 show: true
-colours:
-  - '01'
 personalisable: false
 images:
   - src: /products/glasses-case.webp
