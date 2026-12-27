@@ -8,11 +8,7 @@ import { whatsappLink, greeting } from '../lib/whatsapp';
 const products = await getCollection('products', ({ data }) => data.show);
 const productMap = Object.fromEntries(products.map((p) => [p.id, { title: p.data.title, category: p.data.category }]));
 
-const types = [
-  ...categories.map((c) => ({ id: c.id, label: c.singular })),
-  { id: 'amigurumi', label: 'Amigurumi (soft toy)' },
-  { id: 'other', label: 'Something else' },
-];
+const types = [...categories.map((c) => ({ id: c.id, label: c.singular })), { id: 'other', label: 'Something else' }];
 const occasions = [
   'Just because',
   'Birthday',

@@ -54,6 +54,7 @@ collections:
         options:
           - { label: Bags & pouches, value: bags }
           - { label: Bag charms, value: bag-charms }
+          - { label: Plushies, value: plushies }
           - { label: Wearables, value: wearables }
           - { label: Seasonal, value: seasonal }
           - { label: Icord, value: gifts }

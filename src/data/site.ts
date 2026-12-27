@@ -43,6 +43,7 @@ export const makers = [
 export const categories = [
   { id: 'bags', label: 'Bags & pouches', singular: 'Bag or pouch' },
   { id: 'bag-charms', label: 'Bag charms', singular: 'Bag charm' },
+  { id: 'plushies', label: 'Plushies', singular: 'Plushie' },
   { id: 'wearables', label: 'Wearables', singular: 'Wearable' },
   { id: 'seasonal', label: 'Seasonal', singular: 'Seasonal piece' },
   // Was called Gifts; the id stays so saved products and links keep working.
