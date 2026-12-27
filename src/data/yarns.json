@@ -4,117 +4,142 @@
     {
       "code": "01",
       "name": "White",
-      "hex": "#F7F5F0"
+      "hex": "#F7F5F0",
+      "out": false
     },
     {
       "code": "02",
       "name": "Cream",
-      "hex": "#EFE7D6"
+      "hex": "#EFE7D6",
+      "out": false
     },
     {
       "code": "03",
       "name": "Sand",
-      "hex": "#D8C3A0"
+      "hex": "#D8C3A0",
+      "out": false
     },
     {
       "code": "04",
       "name": "Oatmeal",
-      "hex": "#D9CCB4"
+      "hex": "#D9CCB4",
+      "out": false
     },
     {
       "code": "05",
-      "name": "Caramel",
-      "hex": "#B9824F"
+      "name": "Lilac",
+      "hex": "#ffffff",
+      "image": "/yarn/1000229981.webp",
+      "out": false
     },
     {
       "code": "06",
-      "name": "Brown",
-      "hex": "#8A6249"
+      "name": "Cerise",
+      "hex": "#ffffff",
+      "image": "/yarn/1000229984.webp",
+      "out": false
     },
     {
       "code": "07",
       "name": "Sunshine",
-      "hex": "#E8B730"
+      "hex": "#E8B730",
+      "out": false
     },
     {
       "code": "08",
       "name": "Mustard",
-      "hex": "#C9962B"
+      "hex": "#C9962B",
+      "out": false
     },
     {
       "code": "09",
       "name": "Orange",
-      "hex": "#E07B39"
+      "hex": "#E07B39",
+      "out": false
     },
     {
       "code": "10",
       "name": "Terracotta",
-      "hex": "#B8613E"
+      "hex": "#B8613E",
+      "out": false
     },
     {
       "code": "11",
       "name": "Brick",
-      "hex": "#8E3B2E"
+      "hex": "#8E3B2E",
+      "out": false
     },
     {
       "code": "12",
       "name": "Red",
-      "hex": "#C8323A"
+      "hex": "#C8323A",
+      "out": false
     },
     {
       "code": "13",
       "name": "Peach",
-      "hex": "#F2B8A0"
+      "hex": "#F2B8A0",
+      "out": false
     },
     {
       "code": "14",
       "name": "Blush",
-      "hex": "#E3A9A6"
+      "hex": "#E3A9A6",
+      "out": false
     },
     {
       "code": "15",
       "name": "Pink",
-      "hex": "#E79AAE"
+      "hex": "#E79AAE",
+      "out": false
     },
     {
       "code": "16",
       "name": "Lilac",
-      "hex": "#B7A6CF"
+      "hex": "#B7A6CF",
+      "out": false
     },
     {
       "code": "17",
       "name": "Sky",
-      "hex": "#8FBCDB"
+      "hex": "#8FBCDB",
+      "out": false
     },
     {
       "code": "18",
       "name": "Teal",
-      "hex": "#2F7C7A"
+      "hex": "#2F7C7A",
+      "out": false
     },
     {
       "code": "19",
       "name": "Navy",
-      "hex": "#2F3A5C"
+      "hex": "#2F3A5C",
+      "out": false
     },
     {
       "code": "20",
       "name": "Mint",
-      "hex": "#A8D5BA"
+      "hex": "#A8D5BA",
+      "out": false
     },
     {
       "code": "21",
       "name": "Sage",
-      "hex": "#9AAE8C"
+      "hex": "#9AAE8C",
+      "out": false
     },
     {
       "code": "22",
       "name": "Green",
-      "hex": "#4E9A35"
+      "hex": "#4E9A35",
+      "out": false
     },
     {
       "code": "23",
       "name": "Olive",
-      "hex": "#7C7A3A"
+      "hex": "#7C7A3A",
+      "out": false
     },
     {
       "code": "24",
@@ -125,7 +150,64 @@
     {
       "code": "25",
       "name": "Black",
-      "hex": "#2A2A2A"
+      "hex": "#2A2A2A",
+      "out": false
+    },
+    {
+      "code": "58",
+      "name": "Powder Pink",
+      "hex": "#ffffff",
+      "image": "/yarn/1000229712.webp",
+      "out": false
+    },
+    {
+      "code": "62",
+      "name": "Stage Green",
+      "hex": "#ffffff",
+      "image": "/yarn/1000230021.webp",
+      "out": false
+    },
+    {
+      "code": "76",
+      "name": "Powder Blue",
+      "hex": "#ffffff",
+      "image": "/yarn/1000230267.webp",
+      "out": false
+    },
+    {
+      "code": "77",
+      "name": "Sweet Orchid",
+      "hex": "#ffffff",
+      "image": "/yarn/1000230270.webp",
+      "out": false
+    },
+    {
+      "code": "37",
+      "name": "Bordeaux",
+      "hex": "#ffffff",
+      "image": "/yarn/1000230214.webp",
+      "out": false
+    },
+    {
+      "code": "43",
+      "name": "Forest Green",
+      "hex": "#ffffff",
+      "image": "/yarn/1000228706.webp",
+      "out": false
+    },
+    {
+      "code": "44",
+      "name": "Brown",
+      "hex": "#ffffff",
+      "image": "/yarn/1000228709.webp",
+      "out": false
+    },
+    {
+      "code": "48",
+      "name": "Petrol",
+      "hex": "#ffffff",
+      "image": "/yarn/1000228952.webp",
+      "out": false
     }
   ]
 }
