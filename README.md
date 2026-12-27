@@ -19,7 +19,7 @@ Do all work on `preview`, code and content alike, and check it on the preview si
 
 Each build writes a sitemap (`/sitemap-index.xml`), `robots.txt` and canonical links using the site's address. Netlify passes that in by itself. On Cloudflare, after changing the name or adding a domain, set `SITE_URL` (e.g. `https://bejofi.sg`) under the project's Settings → Variables and Secrets, then publish once. The preview site and the not-found page ask Google not to list them.
 
-The admin's sign-in address doesn't follow: if the Netlify name changes, update `site_domain` in `public/admin/config.yml`.
+The admin's sign-in needs to know too: add the new address to `ALLOWED_DOMAINS` on the `sveltia-cms-auth` Worker in Cloudflare.
 
 ## Moving to Cloudflare Pages
 
@@ -28,8 +28,6 @@ Netlify's free plan only builds one person's saves on a private repository, so t
 1. Cloudflare dashboard → Workers & Pages → Create application → the link to Pages at the bottom → Import an existing Git repository → GitHub → `bejofi`.
 2. Project name `bejofi`, production branch `main`, framework preset Astro (`npm run build`, output `dist`).
 3. Settings → Build → Branch control → Preview branch → Custom branches → include only `preview`. The preview site is then `preview.<project>.pages.dev`.
-
-Keep the Netlify project even then: the admin's sign-in still goes through it.
 
 ## Editing content: the admin
 
@@ -54,7 +52,7 @@ Photos uploaded in the admin are shrunk and saved as WebP in `public/products/` 
 
 1. Push this repository to GitHub and create a `preview` branch from `main`.
 2. Netlify: connect the repository with `main` as the production branch, and under branch deploys add only `preview`.
-3. Sign-in: the admin uses Netlify's built-in GitHub sign-in. Register a GitHub OAuth app (callback URL `https://api.netlify.com/auth/done`) and add its client ID and secret in Netlify under Project configuration → Access & security → OAuth → Install provider → GitHub.
+3. Sign-in: the admin uses [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth), a Cloudflare Worker, with a GitHub App installed on this repository only. The Worker needs `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` and `ALLOWED_DOMAINS` (`bejofi.pages.dev, *.bejofi.pages.dev`), set with `npx wrangler secret put <name> --name sveltia-cms-auth`. The App's redirect URI is the Worker's address plus `/callback`.
 4. Each maker makes a free GitHub account; add them under the repository's Settings → Collaborators with **Write** access.
 
 ## Still to fill in

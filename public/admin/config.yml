@@ -6,9 +6,9 @@ backend:
   name: github
   repo: isaaclhk/bejofi
   branch: preview
-  # Sign-in goes through Netlify's built-in GitHub sign-in (see README, "One-time setup"),
-  # set up on this project, so it works from the live site and the preview site alike.
-  site_domain: bejofi.netlify.app
+  # Sign-in goes through our own small Cloudflare Worker (see README, "One-time setup"). It only
+  # answers the addresses listed in its ALLOWED_DOMAINS, so add any new domain there.
+  base_url: https://sveltia-cms-auth.isaacisaaclhk.workers.dev
   # Shows the "Publish changes" button; saving alone never touches the live site.
   skip_ci: false
   commit_messages:
