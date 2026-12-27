@@ -17,9 +17,19 @@ Do all work on `preview`, code and content alike, and check it on the preview si
 
 ## Google
 
-Each build writes a sitemap (`/sitemap-index.xml`), `robots.txt` and canonical links using the address Netlify gives it, so after changing the site's name or adding a domain, publish once and they follow. The preview site and the not-found page ask Google not to list them.
+Each build writes a sitemap (`/sitemap-index.xml`), `robots.txt` and canonical links using the site's address. Netlify passes that in by itself. On Cloudflare, after changing the name or adding a domain, set `SITE_URL` (e.g. `https://bejofi.sg`) under the project's Settings → Variables and Secrets, then publish once. The preview site and the not-found page ask Google not to list them.
 
 The admin's sign-in address doesn't follow: if the Netlify name changes, update `site_domain` in `public/admin/config.yml`.
+
+## Moving to Cloudflare Pages
+
+Netlify's free plan only builds one person's saves on a private repository, so the site is moving to Cloudflare Pages. It builds on both until that's done.
+
+1. Cloudflare dashboard → Workers & Pages → Create application → the link to Pages at the bottom → Import an existing Git repository → GitHub → `bejofi`.
+2. Project name `bejofi`, production branch `main`, framework preset Astro (`npm run build`, output `dist`).
+3. Settings → Build → Branch control → Preview branch → Custom branches → include only `preview`. The preview site is then `preview.<project>.pages.dev`.
+
+Keep the Netlify project even then: the admin's sign-in still goes through it.
 
 ## Editing content: the admin
 
