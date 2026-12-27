@@ -1,5 +1,5 @@
 ---
-title: Christmas baubles - Mrs Santa
+title: Christmas baubles - Mrs Claus
 category: seasonal
 summary: Crochet baubles for the tree, on their own or as a gift box of four.
 show: true
