@@ -14,4 +14,4 @@ order: 100
 example: false
 ---
 
-Good
+Round crochet baubles with festive faces: a penguin, a reindeer, Santa, Mrs Claus, polar bear, bear, gingerbread man, snowman. Each has a twine loop for hanging on the tree. Order the ones you like, or a box of four nested in shredded paper, ready to give.
