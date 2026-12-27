@@ -154,34 +154,6 @@
       "out": false
     },
     {
-      "code": "58",
-      "name": "Powder Pink",
-      "hex": "#ffffff",
-      "image": "/yarn/1000229712.webp",
-      "out": false
-    },
-    {
-      "code": "62",
-      "name": "Stage Green",
-      "hex": "#ffffff",
-      "image": "/yarn/1000230021.webp",
-      "out": false
-    },
-    {
-      "code": "76",
-      "name": "Powder Blue",
-      "hex": "#ffffff",
-      "image": "/yarn/1000230267.webp",
-      "out": false
-    },
-    {
-      "code": "77",
-      "name": "Sweet Orchid",
-      "hex": "#ffffff",
-      "image": "/yarn/1000230270.webp",
-      "out": false
-    },
-    {
       "code": "37",
       "name": "Bordeaux",
       "hex": "#ffffff",
@@ -207,6 +179,34 @@
       "name": "Petrol",
       "hex": "#0f4d54",
       "image": "/yarn/1000228952.webp",
+      "out": false
+    },
+    {
+      "code": "58",
+      "name": "Powder Pink",
+      "hex": "#d496c4",
+      "image": "/yarn/1000229712.webp",
+      "out": false
+    },
+    {
+      "code": "62",
+      "name": "Stage Green",
+      "hex": "#c0cca5",
+      "image": "/yarn/1000230021.webp",
+      "out": false
+    },
+    {
+      "code": "76",
+      "name": "Powder Blue",
+      "hex": "#b0d9ff",
+      "image": "/yarn/1000230267.webp",
+      "out": false
+    },
+    {
+      "code": "77",
+      "name": "Sweet Orchid",
+      "hex": "#edc9ff",
+      "image": "/yarn/1000230270.webp",
       "out": false
     }
   ]
