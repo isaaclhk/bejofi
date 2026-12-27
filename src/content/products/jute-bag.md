@@ -16,4 +16,4 @@ order: 100
 example: false
 ---
 
-Hmmm
+Personalise your natural jute bag with up to 6 letters and your choice of your colour. A unique handmade bag, perfect for yourself or as a thoughtful gift!
