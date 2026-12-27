@@ -4,7 +4,7 @@ category: home
 summary: Chunky round crochet coasters in your choice of colours.
 show: true
 fixedColours: false
-personalisable: true
+personalisable: false
 images:
   - src: /products/coasters.webp
     alt: Stack of round crochet coasters in teal, coral, red, aqua and grey with leather Hand Made tags
