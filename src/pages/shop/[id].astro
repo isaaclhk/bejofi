@@ -133,7 +133,10 @@ const gallery =
               <label for="needed">
                 Needed by <span class="muted">(optional)</span>
               </label>
-              <input class="input" id="needed" name="needed" type="date" />
+              <input class="input" id="needed" name="needed" type="date" aria-describedby="needed-error" />
+              <span class="error" id="needed-error" data-needed-error role="alert" hidden>
+                This date has passed. Pick today or later.
+              </span>
             </div>
           </div>
 
@@ -185,6 +188,8 @@ const gallery =
 </Base>
 
 <script>
+  import { guardNeededBy } from '../../lib/neededBy';
+
   const form = document.querySelector<HTMLFormElement>('[data-order]');
   const link = document.querySelector<HTMLAnchorElement>('[data-order-link]');
 
@@ -211,6 +216,14 @@ const gallery =
 
   form?.addEventListener('input', update);
   form?.addEventListener('submit', (e) => e.preventDefault());
+  if (form) {
+    const needed = guardNeededBy(form);
+    link?.addEventListener('click', (e) => {
+      if (needed.check()) return;
+      e.preventDefault();
+      needed.focus();
+    });
+  }
   update();
 </script>
 

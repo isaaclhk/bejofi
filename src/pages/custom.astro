@@ -101,7 +101,10 @@ import YarnPicker from '../components/YarnPicker.astro';
           <label for="needed">
             Needed by <span class="muted">(optional)</span>
           </label>
-          <input class="input" id="needed" name="needed" type="date" />
+          <input class="input" id="needed" name="needed" type="date" aria-describedby="needed-error" />
+          <span class="error" id="needed-error" data-needed-error role="alert" hidden>
+            This date has passed. Pick today or later.
+          </span>
         </div>
         <div class="field">
           <label for="budget">
@@ -132,6 +135,8 @@ import YarnPicker from '../components/YarnPicker.astro';
 </Base>
 
 <script>
+  import { guardNeededBy } from '../lib/neededBy';
+
   const form = document.querySelector<HTMLFormElement>('[data-custom]');
   const link = document.querySelector<HTMLAnchorElement>('[data-custom-link]');
   const error = document.querySelector<HTMLElement>('[data-error]');
@@ -182,7 +187,12 @@ import YarnPicker from '../components/YarnPicker.astro';
     update();
   });
   form?.addEventListener('submit', (e) => e.preventDefault());
+  const needed = form ? guardNeededBy(form) : undefined;
   link?.addEventListener('click', (e) => {
+    if (needed && !needed.check()) {
+      e.preventDefault();
+      needed.focus();
+    }
     if (desc && !desc.value.trim()) {
       e.preventDefault();
       if (error) error.hidden = false;
