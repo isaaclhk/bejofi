@@ -15,6 +15,12 @@ npm run dev
 
 Do all work on `preview`, code and content alike, and check it on the preview site. Publishing (below) is what puts it live.
 
+## Google
+
+Each build writes a sitemap (`/sitemap-index.xml`), `robots.txt` and canonical links using the address Netlify gives it, so after changing the site's name or adding a domain, publish once and they follow. The preview site and the not-found page ask Google not to list them.
+
+The admin's sign-in address doesn't follow: if the Netlify name changes, update `site_domain` in `public/admin/config.yml`.
+
 ## Editing content: the admin
 
 The makers edit products, yarn colours and shop details at `/admin/` ([Sveltia CMS](https://github.com/sveltia/sveltia-cms), set up in `public/admin/config.yml`).
