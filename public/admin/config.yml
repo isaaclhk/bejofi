@@ -11,6 +11,10 @@ backend:
   base_url: https://sveltia-cms-auth.isaacisaaclhk.workers.dev
   # Shows the "Publish changes" button; saving alone never touches the live site.
   skip_ci: false
+  # The button only works while the latest save has a failed "Live site" status, which
+  # site.yml sets on every save and clears on publishing. Without this, the admin takes the
+  # preview site's build for the live one and switches the button off.
+  preview_context: Live site
   commit_messages:
     create: 'Added {{collection}} “{{slug}}”'
     update: 'Edited {{collection}} “{{slug}}”'
