@@ -58,5 +58,5 @@ export function categoryLabel(id: string) {
 }
 
 export function formatPrice(price: number | null | undefined) {
-  return price == null ? 'S$ —' : `S$${price.toFixed(price % 1 ? 2 : 0)}`;
+  return price == null ? 'Ask for price' : `S$${price.toFixed(price % 1 ? 2 : 0)}`;
 }
