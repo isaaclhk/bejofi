@@ -1,6 +1,6 @@
 # The admin at /admin/, where the makers edit products, yarn colours and shop details.
 # Saves go to the `preview` branch; the live site only changes when someone presses
-# "Publish changes" (see .github/workflows/site.yml).
+# "Publish changes" (see publish.js and .github/workflows/site.yml).
 
 backend:
   name: github
@@ -9,12 +9,6 @@ backend:
   # Sign-in goes through our own small Cloudflare Worker (see README, "One-time setup"). It only
   # answers the addresses listed in its ALLOWED_DOMAINS, so add any new domain there.
   base_url: https://sveltia-cms-auth.isaacisaaclhk.workers.dev
-  # Shows the "Publish changes" button; saving alone never touches the live site.
-  skip_ci: false
-  # The button only works while the latest save has a failed "Live site" status, which
-  # site.yml sets on every save and clears on publishing. Without this, the admin takes the
-  # preview site's build for the live one and switches the button off.
-  preview_context: Live site
   commit_messages:
     create: 'Added {{collection}} “{{slug}}”'
     update: 'Edited {{collection}} “{{slug}}”'

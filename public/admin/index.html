@@ -5,9 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>BE JoFi admin</title>
+    <style>
+      #publish {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 1000;
+        display: grid;
+        justify-items: end;
+        gap: 8px;
+        max-width: min(320px, calc(100vw - 32px));
+        font:
+          15px/1.4 system-ui,
+          sans-serif;
+      }
+      #publish[hidden],
+      #publish [hidden] {
+        display: none;
+      }
+      #publish p {
+        margin: 0;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid #5c5660;
+        background: #1a171b;
+        color: #fff;
+      }
+      #publish button {
+        padding: 12px 20px;
+        border: 0;
+        border-radius: 999px;
+        background: #c93c8f;
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #publish button:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+      /* On phones, sit above the admin's bottom menu. */
+      @media (width < 768px) {
+        #publish {
+          bottom: 72px;
+        }
+      }
+    </style>
   </head>
   <body>
     <!-- Sveltia CMS; it reads config.yml next to this page. -->
     <script src="https://unpkg.com/@sveltia/cms@0.231.0/dist/sveltia-cms.js"></script>
+    <script src="publish.js"></script>
   </body>
 </html>
