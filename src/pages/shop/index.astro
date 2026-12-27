@@ -14,9 +14,7 @@ const products = (await getCollection('products', ({ data }) => data.show)).sort
   <section class="wrap shop">
     <header class="shop__head">
       <h1>Our designs</h1>
-      <p class="muted">
-        Every piece is made to order. Pick a design and your colours, then send us your order on WhatsApp.
-      </p>
+      <p class="muted">Every piece is made to order.</p>
     </header>
 
     <div class="filters" role="group" aria-label="Show">
@@ -40,10 +38,7 @@ const products = (await getCollection('products', ({ data }) => data.show)).sort
     </div>
 
     <aside class="custom">
-      <div>
-        <h2>Don't see what you're after?</h2>
-        <p class="muted">Tell us what you have in mind and we'll make it for you.</p>
-      </div>
+      <h2>Don't see what you're after?</h2>
       <a class="btn" href="/custom/">
         Request a custom piece
       </a>
@@ -145,7 +140,6 @@ const products = (await getCollection('products', ({ data }) => data.show)).sort
   }
   .custom h2 {
     font-size: var(--step-2);
-    margin-bottom: 0.4rem;
   }
   @media (max-width: 1000px) {
     .grid {

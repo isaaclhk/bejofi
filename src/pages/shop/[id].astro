@@ -3,7 +3,6 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProductImage from '../../components/ProductImage.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import HowToOrder from '../../components/HowToOrder.astro';
 import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
 import YarnPicker from '../../components/YarnPicker.astro';
 import { categories, categoryLabel, formatPrice, site } from '../../data/site';
@@ -40,7 +39,7 @@ const specs = [
   { label: 'Size', value: p.details.size },
   { label: 'Care', value: p.details.care },
   { label: 'Making time', value: p.makingTime },
-];
+].filter((s) => s.value);
 // With real photos, show just those; with none yet, show labelled placeholders for the shots to take.
 const gallery =
   p.images.length > 0
@@ -77,7 +76,7 @@ const gallery =
           <p class="price mono">{price}</p>
           <p class="status">
             {p.limited ? <strong>{p.limited}</strong> : <strong>Made to order</strong>}
-            <span class="muted"> · {p.makingTime ? `ready in ${p.makingTime}` : 'making time to confirm'}</span>
+            {p.makingTime && <span class="muted"> · ready in {p.makingTime}</span>}
           </p>
         </header>
 
@@ -87,18 +86,13 @@ const gallery =
 
         <form class="order" data-order data-base={baseMessage} data-number={site.whatsappNumber} novalidate>
           {p.fixedColours ? (
-            <div class="fixed-colours">
-              <p>
-                <strong>This piece comes in the colours shown.</strong>
-              </p>
-              <p>
-                Want different colours?{' '}
-                <a href={whatsappLink(customColoursMessage)} target="_blank" rel="noopener">
-                  Ask us on WhatsApp
-                </a>{' '}
-                and we'll talk it through.
-              </p>
-            </div>
+            <p>
+              Comes in the colours shown. For other colours,{' '}
+              <a href={whatsappLink(customColoursMessage)} target="_blank" rel="noopener">
+                ask us on WhatsApp
+              </a>
+              .
+            </p>
           ) : (
             <div class="field">
               <label for="colour">
@@ -112,7 +106,7 @@ const gallery =
                 placeholder={exampleColour ? `e.g. ${exampleColour.code} ${exampleColour.name}` : undefined}
               />
               <YarnPicker target="colour" colours={colours} />
-              <span class="hint">Not sure yet? Leave it blank and we can choose together in the chat.</span>
+              <span class="hint">Not sure? We can choose together in the chat.</span>
             </div>
           )}
 
@@ -133,10 +127,7 @@ const gallery =
               <label for="needed">
                 Needed by <span class="muted">(optional)</span>
               </label>
-              <input class="input" id="needed" name="needed" type="date" aria-describedby="needed-error" />
-              <span class="error" id="needed-error" data-needed-error role="alert" hidden>
-                This date has passed. Pick today or later.
-              </span>
+              <input class="input" id="needed" name="needed" type="date" />
             </div>
           </div>
 
@@ -147,30 +138,24 @@ const gallery =
             </a>
           </div>
           <p class="hint order__note">
-            This opens WhatsApp with your order typed in. We'll reply to confirm the price and when it'll be ready, then
-            you pay by PayNow.
+            We'll confirm the price and timing before you pay by PayNow. <a href="/how-to-order/">How ordering works</a>
           </p>
         </form>
 
-        <dl class="label mono" aria-label="Details">
-          {specs.map((s) => (
-            <div class="label__row">
-              <dt>{s.label}</dt>
-              <dd class:list={{ label__tbc: !s.value }}>{s.value ?? 'To confirm'}</dd>
-            </div>
-          ))}
-        </dl>
+        {specs.length > 0 && (
+          <dl class="label mono" aria-label="Details">
+            {specs.map((s) => (
+              <div class="label__row">
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
 
         <a class="custom-link" href={`/custom/?from=${product.id}`}>
-          Want it different? <strong>Request a custom version →</strong>
+          <strong>Request a custom version →</strong>
         </a>
-
-        <section class="info__how" aria-labelledby="how-h">
-          <h2 id="how-h" class="info__h">
-            How ordering works
-          </h2>
-          <HowToOrder compact />
-        </section>
       </div>
     </article>
 
@@ -281,10 +266,6 @@ const gallery =
     display: grid;
     gap: 1.25rem;
   }
-  .fixed-colours {
-    display: grid;
-    gap: 0.25rem;
-  }
   .order__row {
     display: grid;
     grid-template-columns: 1fr 1.6fr;
@@ -322,10 +303,6 @@ const gallery =
   .label dd {
     margin: 0;
   }
-  .label__tbc {
-    color: var(--ink-soft);
-    font-style: italic;
-  }
 
   .custom-link {
     display: block;
@@ -336,11 +313,6 @@ const gallery =
   }
   .custom-link:hover strong {
     text-decoration: underline;
-  }
-
-  .info__h {
-    font-size: var(--step-1);
-    margin-bottom: 1rem;
   }
 
   .related {

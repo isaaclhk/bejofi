@@ -14,10 +14,7 @@ import { whatsappLink, greeting } from '../lib/whatsapp';
     <header class="palette__head">
       {yarnsAreExamples && <span class="tag mono">Example colours</span>}
       <h1>Yarn colours</h1>
-      <p class="muted">
-        These are the yarn colours we crochet with. Send us the codes of the colours you like and we'll help you choose
-        on WhatsApp.
-      </p>
+      <p class="muted">Send us the codes of the colours you like.</p>
     </header>
 
     <section class="chart" aria-label={`${yarnColours.length} colours`}>
@@ -25,10 +22,7 @@ import { whatsappLink, greeting } from '../lib/whatsapp';
     </section>
 
     <aside class="ask">
-      <div>
-        <h2>Can't find your colour?</h2>
-        <p class="muted">Tell us what you have in mind and we'll let you know what we can do.</p>
-      </div>
+      <h2>Can't find your colour?</h2>
       <a class="btn" href={whatsappLink(`${greeting} I'm looking for a yarn colour: `)} target="_blank" rel="noopener">
         <WhatsAppIcon /> Ask on WhatsApp
       </a>
@@ -72,6 +66,5 @@ import { whatsappLink, greeting } from '../lib/whatsapp';
   }
   .ask h2 {
     font-size: var(--step-2);
-    margin-bottom: 0.4rem;
   }
 </style>

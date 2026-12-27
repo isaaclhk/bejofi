@@ -1,11 +1,6 @@
 ---
 // The four steps of an order. Numbered because the order matters.
-// The full version draws a chain of stitches from step 1 to 4 as it scrolls into view.
-interface Props {
-  compact?: boolean;
-}
-const { compact = false } = Astro.props;
-
+// Draws a chain of stitches from step 1 to 4 as it scrolls into view.
 const steps = [
   { title: 'Choose or request', text: 'Pick one of our designs, or tell us about a piece you have in mind.' },
   { title: 'We confirm', text: 'We reply on WhatsApp with the price and when it will be ready.' },
@@ -14,7 +9,7 @@ const steps = [
 ];
 ---
 
-<ol class:list={['steps', { 'steps--compact': compact }]} data-reveal={compact ? undefined : true}>
+<ol class="steps" data-reveal>
   {steps.map((s, i) => (
     <li class="step" style={`--i: ${i}`}>
       <span class="step__num" aria-hidden="true">
@@ -107,28 +102,6 @@ const steps = [
     .step::before {
       right: 0;
     }
-  }
-
-  .steps--compact {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-  .steps--compact .step {
-    padding-top: 1rem;
-    border-top: 1px solid var(--line);
-  }
-  .steps--compact .step::before {
-    display: none;
-  }
-  .steps--compact .step__num {
-    font-size: 1.6rem;
-    width: 1.2ch;
-  }
-  .steps--compact .step__title {
-    font-size: var(--step-0);
-  }
-  .steps--compact .step__text {
-    font-size: var(--step--1);
   }
 
   @media (prefers-reduced-motion: reduce) {

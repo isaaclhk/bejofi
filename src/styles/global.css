@@ -222,6 +222,12 @@ fieldset.field {
   border-color: var(--pink-ink);
 }
 
+/* Needs fixing before the form can be sent */
+.input[aria-invalid='true'] {
+  border-color: #c8102e;
+  box-shadow: 0 0 0 1px #c8102e;
+}
+
 textarea.input {
   min-height: 7.5rem;
   resize: vertical;

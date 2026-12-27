@@ -28,35 +28,6 @@ const tiles: Record<string, string> = {
 <Base>
   <Hero />
 
-  <!-- Two ways to buy -->
-  <section class="ways wrap" aria-labelledby="ways-h">
-    <h2 id="ways-h" class="visually-hidden">
-      Two ways to order
-    </h2>
-    <a class="way" href="/shop/" data-reveal style="--i: 0">
-      <span class="way__eyebrow mono">From our designs</span>
-      <h3 class="way__title">Choose a design</h3>
-      <p class="muted">Pick a design and your colours, and we make it for you.</p>
-      <span class="way__go">
-        Shop the designs{' '}
-        <span class="arrow" aria-hidden="true">
-          →
-        </span>
-      </span>
-    </a>
-    <a class="way" href="/custom/" data-reveal style="--i: 1">
-      <span class="way__eyebrow mono">Made to your idea</span>
-      <h3 class="way__title">Have something in mind?</h3>
-      <p class="muted">Tell us the piece, the colours and the occasion, and we will make it for you.</p>
-      <span class="way__go">
-        Request a custom piece{' '}
-        <span class="arrow" aria-hidden="true">
-          →
-        </span>
-      </span>
-    </a>
-  </section>
-
   <ChainDivider />
 
   <!-- Categories -->
@@ -97,7 +68,6 @@ const tiles: Record<string, string> = {
     <section class="section wrap" aria-labelledby="ltd-h">
       <div class="section__head" data-reveal>
         <h2 id="ltd-h">Limited editions</h2>
-        <p class="muted">Available to order for a short time only.</p>
       </div>
       <div class="grid">
         {limited.map((p, i) => (
@@ -153,7 +123,7 @@ const tiles: Record<string, string> = {
   <section class="section wrap" aria-labelledby="how-h">
     <div class="section__head" data-reveal>
       <h2 id="how-h">How ordering works</h2>
-      <p class="muted">No account or checkout. Everything happens in a WhatsApp chat with us.</p>
+      <p class="muted">No account or checkout, just a WhatsApp chat.</p>
     </div>
     <HowToOrder />
   </section>
@@ -161,9 +131,7 @@ const tiles: Record<string, string> = {
   <section class="section wrap find" aria-labelledby="find-h">
     <div>
       <h2 id="find-h">Say hello</h2>
-      <p class="muted find__text">
-        Message us on WhatsApp, follow us on Instagram and Facebook, or come and see the pieces at a craft fair.
-      </p>
+      <p class="muted find__text">Find us on WhatsApp, Instagram, Facebook and at craft fairs.</p>
       <a class="btn" href={whatsappLink(`${greeting} `)} target="_blank" rel="noopener">
         <WhatsAppIcon />
         Message us on WhatsApp
@@ -184,8 +152,7 @@ const tiles: Record<string, string> = {
         </ul>
       ) : (
         <p class="muted">
-          Our next fairs will be listed here. Follow us on{' '}
-          {site.instagram ? <a href={site.instagram}>Instagram</a> : 'Instagram'} to hear first.
+          Follow us on {site.instagram ? <a href={site.instagram}>Instagram</a> : 'Instagram'} for our next fair.
         </p>
       )}
     </div>
@@ -193,57 +160,6 @@ const tiles: Record<string, string> = {
 </Base>
 
 <style>
-  .ways {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-top: clamp(1rem, 3vw, 2rem);
-  }
-  .way {
-    position: relative;
-    display: grid;
-    gap: 0.6rem;
-    align-content: start;
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    border: 2px solid var(--ink);
-    border-radius: var(--radius);
-    text-decoration: none;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  /* Ink rises up from the bottom on hover */
-  .way::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--ink);
-    transform: translateY(101%);
-    transition: transform 420ms cubic-bezier(0.7, 0, 0.2, 1);
-  }
-  .way > * {
-    transition: color 300ms ease;
-  }
-  .way:hover::before,
-  .way:focus-visible::before {
-    transform: none;
-  }
-  .way:hover > *,
-  .way:focus-visible > * {
-    color: var(--cotton);
-  }
-  .way__eyebrow {
-    color: var(--ink-soft);
-  }
-  .way__title {
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-  }
-  .way__go {
-    margin-top: 0.5rem;
-    font-weight: 600;
-  }
-
   .section {
     margin-top: var(--space-section);
   }
@@ -380,7 +296,6 @@ const tiles: Record<string, string> = {
     }
   }
   @media (max-width: 760px) {
-    .ways,
     .find {
       grid-template-columns: 1fr;
     }

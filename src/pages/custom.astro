@@ -30,10 +30,7 @@ import YarnPicker from '../components/YarnPicker.astro';
   <section class="wrap custom">
     <header class="custom__head">
       <h1>Request a custom piece</h1>
-      <p class="muted">
-        Tell us what you have in mind. Your answers go into a WhatsApp message to us, and we'll reply with a price and
-        when it can be ready.
-      </p>
+      <p class="muted">Tell us your idea and we'll reply on WhatsApp with a price and timing.</p>
     </header>
 
     <form
@@ -69,7 +66,7 @@ import YarnPicker from '../components/YarnPicker.astro';
           required
         ></textarea>
         <span class="error" id="desc-error" data-error hidden>
-          Describe the piece you'd like so we can work out a price.
+          Please describe your piece.
         </span>
       </div>
 
@@ -101,10 +98,7 @@ import YarnPicker from '../components/YarnPicker.astro';
           <label for="needed">
             Needed by <span class="muted">(optional)</span>
           </label>
-          <input class="input" id="needed" name="needed" type="date" aria-describedby="needed-error" />
-          <span class="error" id="needed-error" data-needed-error role="alert" hidden>
-            This date has passed. Pick today or later.
-          </span>
+          <input class="input" id="needed" name="needed" type="date" />
         </div>
         <div class="field">
           <label for="budget">
@@ -119,18 +113,9 @@ import YarnPicker from '../components/YarnPicker.astro';
           <WhatsAppIcon />
           Send request on WhatsApp
         </a>
-        <p class="hint">After you send it, you can add reference photos in the chat.</p>
+        <p class="hint">Requests are free. You can add photos in the chat.</p>
       </div>
     </form>
-
-    <aside class="aside">
-      <h2 class="aside__h">Good to know</h2>
-      <ul>
-        <li>If you need it by a certain date, tell us, and we'll say whether we can make it in time.</li>
-        <li>We'll confirm the price before you pay, so sending a request costs nothing.</li>
-        <li>Photos help a lot: a picture of a colour, a character or a piece you love.</li>
-      </ul>
-    </aside>
   </section>
 </Base>
 
@@ -206,19 +191,17 @@ import YarnPicker from '../components/YarnPicker.astro';
 <style>
   .custom {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: 2rem clamp(2rem, 6vw, 6rem);
+    gap: 2rem;
     padding-top: clamp(2rem, 5vw, 4rem);
-    align-items: start;
   }
   .custom__head {
-    grid-column: 1 / -1;
     display: grid;
     gap: 0.75rem;
     max-width: 52ch;
   }
   .form {
     display: grid;
+    max-width: 720px;
     gap: 1.5rem;
   }
   .from {
@@ -237,31 +220,6 @@ import YarnPicker from '../components/YarnPicker.astro';
     gap: 0.75rem;
     justify-items: start;
     padding-top: 0.5rem;
-  }
-  .aside {
-    padding: 1.5rem;
-    border: 2px solid var(--ink);
-    border-radius: var(--radius);
-    position: sticky;
-    top: 92px;
-  }
-  .aside__h {
-    font-size: var(--step-1);
-    margin-bottom: 0.75rem;
-  }
-  .aside ul {
-    margin: 0;
-    padding-left: 1.1rem;
-    display: grid;
-    gap: 0.6rem;
-  }
-  @media (max-width: 860px) {
-    .custom {
-      grid-template-columns: 1fr;
-    }
-    .aside {
-      position: static;
-    }
   }
   @media (max-width: 520px) {
     .row {

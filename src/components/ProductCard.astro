@@ -26,7 +26,7 @@ const singular = categories.find((c) => c.id === p.category)?.singular ?? 'Piece
   </a>
   <p class="card__meta mono">
     <span class="card__price">{formatPrice(p.price)}</span>
-    <span class="muted">{p.limited ? 'Limited edition' : 'Made to order'}</span>
+    {p.limited && <span class="muted">Limited edition</span>}
   </p>
 </article>
 
