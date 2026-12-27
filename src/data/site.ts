@@ -45,7 +45,8 @@ export const categories = [
   { id: 'bag-charms', label: 'Bag charms', singular: 'Bag charm' },
   { id: 'wearables', label: 'Wearables', singular: 'Wearable' },
   { id: 'seasonal', label: 'Seasonal', singular: 'Seasonal piece' },
-  { id: 'gifts', label: 'Gifts', singular: 'Gift' },
+  // Was called Gifts; the id stays so saved products and links keep working.
+  { id: 'gifts', label: 'Icord', singular: 'Icord piece' },
   { id: 'home', label: 'Home & accessories', singular: 'Home piece' },
 ] as const;
 

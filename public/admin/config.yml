@@ -56,7 +56,7 @@ collections:
           - { label: Bag charms, value: bag-charms }
           - { label: Wearables, value: wearables }
           - { label: Seasonal, value: seasonal }
-          - { label: Gifts, value: gifts }
+          - { label: Icord, value: gifts }
           - { label: Home & accessories, value: home }
       - { name: summary, label: Short description, hint: 'One sentence, shown on the shop page.' }
       - name: show
