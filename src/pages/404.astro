@@ -1,0 +1,44 @@
+---
+// Netlify shows this for any address that doesn't exist.
+import Base from '../layouts/Base.astro';
+import { whatsappLink, greeting } from '../lib/whatsapp';
+---
+
+<Base title="Page not found" noindex>
+  <section class="wrap lost">
+    <h1>We dropped a stitch</h1>
+    <p class="muted">
+      We can't find that page. The link may be old, or the piece may not be on the site any more. If you were looking
+      for something in particular,{' '}
+      <a href={whatsappLink(`${greeting} I'm looking for: `)} target="_blank" rel="noopener">
+        ask us on WhatsApp
+      </a>
+      .
+    </p>
+    <div class="lost__actions">
+      <a class="btn" href="/shop/">
+        Shop the designs
+      </a>
+      <a class="btn btn--ghost" href="/">
+        Go to the home page
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: clamp(3rem, 9vw, 7rem);
+  }
+  .lost p {
+    max-width: 52ch;
+  }
+  .lost__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+</style>

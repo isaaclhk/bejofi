@@ -7,8 +7,10 @@ import { site } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  // Keeps the page out of Google.
+  noindex?: boolean;
 }
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · Handmade crochet, made to order`;
 ---
 
@@ -19,6 +21,7 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · Handmade
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
