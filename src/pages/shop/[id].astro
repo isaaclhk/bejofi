@@ -30,6 +30,8 @@ const related = (await getCollection('products', ({ data }) => data.show))
 const price = formatPrice(p.price);
 const baseMessage = `${greeting} I'd like to order:\n${p.title}${p.price == null ? '' : ` (${price})`}`;
 
+const customColoursMessage = `${greeting} I'd like to ask about custom colours for:\n${p.title}`;
+
 const colours = coloursFor(p.colours);
 const exampleColour = colours.find((c) => !c.out);
 
@@ -84,20 +86,35 @@ const gallery =
         </div>
 
         <form class="order" data-order data-base={baseMessage} data-number={site.whatsappNumber} novalidate>
-          <div class="field">
-            <label for="colour">
-              Colours you'd like <span class="hint">(optional)</span>
-            </label>
-            <input
-              class="input"
-              id="colour"
-              name="colour"
-              type="text"
-              placeholder={exampleColour ? `e.g. ${exampleColour.code} ${exampleColour.name}` : undefined}
-            />
-            <YarnPicker target="colour" colours={colours} />
-            <span class="hint">Not sure yet? Leave it blank and we can choose together in the chat.</span>
-          </div>
+          {p.fixedColours ? (
+            <div class="fixed-colours">
+              <p>
+                <strong>This piece comes in the colours shown.</strong>
+              </p>
+              <p>
+                Want different colours?{' '}
+                <a href={whatsappLink(customColoursMessage)} target="_blank" rel="noopener">
+                  Ask us on WhatsApp
+                </a>{' '}
+                and we'll talk it through.
+              </p>
+            </div>
+          ) : (
+            <div class="field">
+              <label for="colour">
+                Colours you'd like <span class="hint">(optional)</span>
+              </label>
+              <input
+                class="input"
+                id="colour"
+                name="colour"
+                type="text"
+                placeholder={exampleColour ? `e.g. ${exampleColour.code} ${exampleColour.name}` : undefined}
+              />
+              <YarnPicker target="colour" colours={colours} />
+              <span class="hint">Not sure yet? Leave it blank and we can choose together in the chat.</span>
+            </div>
+          )}
 
           {p.personalisable && (
             <div class="field">
@@ -250,6 +267,10 @@ const gallery =
   .order {
     display: grid;
     gap: 1.25rem;
+  }
+  .fixed-colours {
+    display: grid;
+    gap: 0.25rem;
   }
   .order__row {
     display: grid;
