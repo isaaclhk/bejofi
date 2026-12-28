@@ -13,4 +13,4 @@ order: 23
 example: false
 ---
 
-Cute hangyodon drawstring pouch with big eyes, a pink pout and small fins, finished with two crochet charms on the drawstrings.
+Cute hangyodon drawstring pouch with big eyes, a pink pout and small fins, finished with two crochet charms on the drawstrings. Good for earpods, cards, lipstick, lip balm.
