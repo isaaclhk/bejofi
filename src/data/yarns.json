@@ -231,20 +231,6 @@
       "out": false
     },
     {
-      "code": "26 Sky Blue",
-      "name": "Sky Blue",
-      "hex": "#ffffff",
-      "image": "/yarn/1000231175.webp",
-      "out": false
-    },
-    {
-      "code": "30 Grey",
-      "name": "Grey",
-      "hex": "#ffffff",
-      "image": "/yarn/1000231176.webp",
-      "out": false
-    },
-    {
       "code": "18 Mint Green",
       "name": "Mint Green",
       "hex": "#ffffff",
@@ -252,10 +238,24 @@
       "out": false
     },
     {
+      "code": "26 Sky Blue",
+      "name": "Sky Blue",
+      "hex": "#ffffff",
+      "image": "/yarn/1000231175.webp",
+      "out": false
+    },
+    {
       "code": "29 Lavender",
       "name": "Lavender",
       "hex": "#ffffff",
       "image": "/yarn/1000231183.webp",
+      "out": false
+    },
+    {
+      "code": "30 Grey",
+      "name": "Grey",
+      "hex": "#ffffff",
+      "image": "/yarn/1000231176.webp",
       "out": false
     }
   ]
