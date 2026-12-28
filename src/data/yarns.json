@@ -193,7 +193,7 @@
       "name": "Stage Green",
       "hex": "#c0cca5",
       "image": "/yarn/1000230021.webp",
-      "out": false
+      "out": true
     },
     {
       "code": "76",
