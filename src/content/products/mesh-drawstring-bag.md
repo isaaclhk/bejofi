@@ -8,6 +8,9 @@ fixedColours: false
 colours:
   - 26 Sky Blue
   - 30 Grey
+  - 11 Peach Pink
+  - 13 Ruby Rose
+  - 16 Rose Pink
 personalisable: false
 images:
   - src: /products/mesh-drawstring-bag.webp
