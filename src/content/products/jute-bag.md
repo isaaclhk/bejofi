@@ -3,7 +3,7 @@ title: Jute Bag
 category: bags
 summary: Personalised Jute Bag
 show: true
-price: 20
+price: 25
 fixedColours: false
 colours:
   - '37'
