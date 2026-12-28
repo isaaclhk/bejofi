@@ -243,6 +243,20 @@
       "hex": "#ffffff",
       "image": "/yarn/1000231176.webp",
       "out": false
+    },
+    {
+      "code": "18 Mint Green",
+      "name": "Mint Green",
+      "hex": "#ffffff",
+      "image": "/yarn/1000231185.webp",
+      "out": false
+    },
+    {
+      "code": "29 Lavender",
+      "name": "Lavender",
+      "hex": "#ffffff",
+      "image": "/yarn/1000231183.webp",
+      "out": false
     }
   ]
 }
