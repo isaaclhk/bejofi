@@ -14,7 +14,7 @@ colours:
   - '62'
   - '76'
   - '77'
-personalisable: false
+personalisable: true
 personalisationNote: Personalise your own jute bag with up to 6 letters, choosing your favourite word and colour to make it uniquely yours!
 images:
   - src: /products/name-tote.webp
