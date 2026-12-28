@@ -9,7 +9,7 @@ personalisable: false
 images:
   - src: /products/mesh-drawstring-bag.webp
     alt: Crochet mesh drawstring bags in several colours on a sunlit floor
-order: 22
+order: 13
 example: false
 ---
 
