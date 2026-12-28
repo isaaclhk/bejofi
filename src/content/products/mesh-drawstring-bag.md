@@ -4,7 +4,9 @@ category: bags
 summary: A small mesh drawstring bag in your choice of colour.
 show: true
 price: 20
-fixedColours: true
+fixedColours: false
+colours:
+  - 26 Sky Blue
 personalisable: false
 images:
   - src: /products/mesh-drawstring-bag.webp
