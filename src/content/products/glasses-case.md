@@ -1,14 +1,15 @@
 ---
-title: Glasses case
+title: WIP
 category: bags
-summary: A soft crochet case that keeps your glasses safe.
+summary: Wip.
 show: true
+fixedColours: true
 personalisable: false
 images:
-  - src: /products/glasses-case.webp
-    alt: Two aqua crochet glasses cases with leather Hand Made tags, one holding glasses
-order: 2
+  - src: /products/1000231132.webp
+    alt: Wip
+order: 200
 example: false
 ---
 
-A slim, soft case for your glasses or sunglasses, closed with a flap and wooden button. Each one carries a little Hand Made tag.
+Wip
