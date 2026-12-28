@@ -1,7 +1,7 @@
 ---
 title: Crescent shoulder bag
 category: bags
-summary: A cream crochet shoulder bag with a white strap.
+summary: A sage green crochet shoulder bag with a white strap.
 show: true
 price: 50
 fixedColours: true
@@ -13,4 +13,4 @@ order: 10
 example: false
 ---
 
-A neat everyday shoulder bag in stage green yarn, finished with a white strap. Light, easy to carry and pretty enough for a day out.
+A neat everyday shoulder bag in sage green yarn, finished with a white strap. Light, easy to carry and pretty enough for a day out.
