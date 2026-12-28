@@ -155,7 +155,11 @@ collections:
             widget: list
             summary: '{{code}} {{name}}'
             fields:
-              - { name: code, label: Code, hint: 'Customers quote this on WhatsApp, e.g. 08' }
+              - {
+                  name: code,
+                  label: Code,
+                  hint: 'Customers quote this on WhatsApp, e.g. 08. Give each colour a different code.',
+                }
               - { name: name, label: Name }
               - { name: hex, label: Colour, widget: color, hint: Shown until there's a photo. }
               - {

@@ -64,7 +64,7 @@
       "out": false
     },
     {
-      "code": "11",
+      "code": "E11",
       "name": "Brick",
       "hex": "#8E3B2E",
       "out": false
@@ -76,7 +76,7 @@
       "out": false
     },
     {
-      "code": "13",
+      "code": "E13",
       "name": "Peach",
       "hex": "#F2B8A0",
       "out": false
@@ -94,7 +94,7 @@
       "out": false
     },
     {
-      "code": "16",
+      "code": "E16",
       "name": "Lilac",
       "hex": "#B7A6CF",
       "out": false
@@ -106,7 +106,7 @@
       "out": false
     },
     {
-      "code": "18",
+      "code": "E18",
       "name": "Teal",
       "hex": "#2F7C7A",
       "out": false

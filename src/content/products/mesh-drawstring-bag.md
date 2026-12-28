@@ -6,13 +6,13 @@ show: true
 price: 20
 fixedColours: false
 colours:
-  - 26 Sky Blue
-  - 30 Grey
-  - 11 Peach Pink
-  - 13 Ruby Rose
-  - 16 Rose Pink
-  - 18 Mint Green
-  - 29 Lavender
+  - '26'
+  - '30'
+  - '11'
+  - '13'
+  - '16'
+  - '18'
+  - '29'
 personalisable: false
 images:
   - src: /products/mesh-drawstring-bag.webp
