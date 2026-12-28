@@ -9,8 +9,10 @@ personalisable: false
 images:
   - src: /products/flap-pouch.webp
     alt: Brown and navy crochet flap pouches with wooden buttons
+  - src: /products/glasses-case.webp
+    alt: Turquoise blue crochet flap pouch a handmade wooden button
 order: 21
 example: false
 ---
 
-A small pouch with a fold-over flap and a wooden button. A handy size for pens, earphones or glasses.
+A small pouch with a fold-over flap and a wooden button. A handy size for pens, earphones, glasses or sunglasses.
