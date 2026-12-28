@@ -4,7 +4,7 @@
 // Pass `colours` to show only the shades a product comes in.
 // Customers can still type anything; the chat is where colours get settled.
 import YarnSwatches from './YarnSwatches.astro';
-import { yarnColours, type YarnColour } from '../data/yarns';
+import { yarnColours, yarnsAreExamples, type YarnColour } from '../data/yarns';
 
 interface Props {
   target: string;
@@ -34,16 +34,11 @@ const someOnly = colours.length < yarnColours.length;
         ×
       </button>
     </div>
-    <p class="sheet__intro muted">Tap the colours you like.</p>
+    <p class="sheet__intro muted">Tap the colours you like.{yarnsAreExamples && ' These are example colours.'}</p>
     <div class="sheet__body">
       <YarnSwatches pickable colours={colours} />
     </div>
     <div class="sheet__foot">
-      {!someOnly && (
-        <a href="/colours/" class="sheet__all">
-          All yarn colours
-        </a>
-      )}
       <button type="button" class="btn sheet__done" data-close>
         Done
       </button>
@@ -197,11 +192,6 @@ const someOnly = colours.length < yarnColours.length;
     padding: 1rem 1.5rem;
     border-top: 1px solid var(--line);
   }
-  .sheet__all {
-    font-weight: 600;
-    font-size: var(--step--1);
-  }
-
   .sheet__done {
     margin-left: auto;
   }
