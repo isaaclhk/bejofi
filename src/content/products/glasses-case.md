@@ -2,7 +2,7 @@
 title: WIP
 category: bags
 summary: Wip.
-show: true
+show: false
 fixedColours: true
 personalisable: false
 images:
