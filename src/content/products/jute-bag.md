@@ -5,6 +5,15 @@ summary: Personalised Jute Bag
 show: true
 price: 20
 fixedColours: false
+colours:
+  - '37'
+  - '43'
+  - '44'
+  - '48'
+  - '58'
+  - '62'
+  - '76'
+  - '77'
 personalisable: false
 personalisationNote: Personalise your own jute bag with up to 6 letters, choosing your favourite word and colour to make it uniquely yours!
 images:
@@ -16,4 +25,4 @@ order: 100
 example: false
 ---
 
-Personalise your natural jute bag with up to 6 letters and your choice of your colour. A unique handmade bag, perfect for yourself or as a thoughtful gift!
+Personalise your natural jute bag with up to 6 letters and colour of your choice. A unique handmade bag, perfect for yourself or as a thoughtful gift!
