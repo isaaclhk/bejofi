@@ -21,7 +21,7 @@ const someOnly = colours.length < yarnColours.length;
         .filter((c) => !c.out)
         .slice(0, 4)
         .map((c) => (
-          <span style={`background: ${c.hex}`} />
+          <span style={c.image ? `background: url("${c.image}") center / 400%` : `background: ${c.hex}`} />
         ))}
     </span>
     {someOnly ? 'See the colours for this piece' : 'See our yarn colours'}
