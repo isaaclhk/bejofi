@@ -5,7 +5,7 @@ summary: A merry christmas card with a knitted-cord tree.
 show: true
 price: 8
 limited: Limited edition · order-by date to confirm
-fixedColours: false
+fixedColours: true
 personalisable: false
 images:
   - src: /products/christmas-tree-card.webp
