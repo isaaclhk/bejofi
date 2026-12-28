@@ -3,7 +3,7 @@ title: Coasters
 category: home
 summary: Chunky round crochet coasters in your choice of colours.
 show: true
-price: 5
+price: 6
 fixedColours: false
 personalisable: false
 images:
