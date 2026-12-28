@@ -236,6 +236,13 @@
       "hex": "#ffffff",
       "image": "/yarn/1000231176.webp",
       "out": false
+    },
+    {
+      "code": "13 Ruby Rose",
+      "name": "Ruby Rose",
+      "hex": "#ffffff",
+      "image": "/yarn/1000231179.webp",
+      "out": false
     }
   ]
 }
