@@ -8,7 +8,7 @@ personalisable: false
 images:
   - src: /products/shell-stitch-crossbody-bag.webp
     alt: Blue shell-stitch crochet crossbody bag with black strap and mini bag charm
-order: 12
+order: 11
 example: false
 ---
 
