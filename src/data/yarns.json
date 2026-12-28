@@ -217,6 +217,13 @@
       "out": false
     },
     {
+      "code": "16 Rose Pink",
+      "name": "Rose Pink",
+      "hex": "#ffffff",
+      "image": "/yarn/1000231178.webp",
+      "out": false
+    },
+    {
       "code": "26 Sky Blue",
       "name": "Sky Blue",
       "hex": "#ffffff",
