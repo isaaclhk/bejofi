@@ -4,7 +4,7 @@ category: bag-charms
 summary: A colourful crochet fish on a clip.
 show: true
 price: 12
-fixedColours: false
+fixedColours: true
 personalisable: false
 images:
   - src: /products/fish-keychain.webp
