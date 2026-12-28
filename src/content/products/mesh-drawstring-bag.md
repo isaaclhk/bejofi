@@ -7,6 +7,7 @@ price: 20
 fixedColours: false
 colours:
   - 26 Sky Blue
+  - 30 Grey
 personalisable: false
 images:
   - src: /products/mesh-drawstring-bag.webp
