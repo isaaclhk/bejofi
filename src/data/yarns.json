@@ -215,6 +215,13 @@
       "hex": "#ffffff",
       "image": "/yarn/1000231175.webp",
       "out": false
+    },
+    {
+      "code": "30 Grey",
+      "name": "Grey",
+      "hex": "#ffffff",
+      "image": "/yarn/1000231176.webp",
+      "out": false
     }
   ]
 }
