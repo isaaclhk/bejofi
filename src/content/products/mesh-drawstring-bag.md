@@ -1,11 +1,16 @@
 ---
-title: Mesh drawstring bag
+title: Mesh drawstring sling bag
 category: bags
-summary: "A small mesh drawstring bag in your choice of colour."
+summary: A small mesh drawstring bag in your choice of colour.
+show: true
+price: 20
+fixedColours: true
+personalisable: false
 images:
   - src: /products/mesh-drawstring-bag.webp
-    alt: "Crochet mesh drawstring bags in several colours on a sunlit floor"
+    alt: Crochet mesh drawstring bags in several colours on a sunlit floor
 order: 22
+example: false
 ---
 
-A light drawstring bag in an open mesh stitch. Use it for snacks, toiletries or as gift wrapping that gets used again.
+A light drawstring bag in an open mesh stitch. Use it for toiletries and handphone carry light for everyday uses or great as a gift.
