@@ -210,6 +210,13 @@
       "out": false
     },
     {
+      "code": "11 Peach Pink",
+      "name": "Peach Pink",
+      "hex": "#ffffff",
+      "image": "/yarn/1000231177.webp",
+      "out": false
+    },
+    {
       "code": "26 Sky Blue",
       "name": "Sky Blue",
       "hex": "#ffffff",
