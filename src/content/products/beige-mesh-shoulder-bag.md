@@ -8,7 +8,7 @@ personalisable: false
 images:
   - src: /products/beige-mesh-shoulder-bag.webp
     alt: Beige crochet mesh shoulder bag worn on the shoulder
-order: 11
+order: 12
 example: false
 ---
 
