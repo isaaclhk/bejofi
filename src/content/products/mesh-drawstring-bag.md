@@ -11,6 +11,8 @@ colours:
   - 11 Peach Pink
   - 13 Ruby Rose
   - 16 Rose Pink
+  - 18 Mint Green
+  - 29 Lavender
 personalisable: false
 images:
   - src: /products/mesh-drawstring-bag.webp
