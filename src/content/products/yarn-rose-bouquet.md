@@ -20,6 +20,10 @@ personalisable: false
 images:
   - src: /products/yarn-rose-bouquet.webp
     alt: Knitted-cord roses in red, pink and lilac standing in a glass jar
+  - src: /products/1000095955.webp
+    alt: Knitted-cord associate flowers in a beautiful box
+  - src: /products/1000107033.webp
+    alt: Knitted-cord one stock of rose with sleeve
 order: 71
 example: false
 ---
