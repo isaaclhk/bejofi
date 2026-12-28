@@ -4,7 +4,7 @@ category: home
 summary: Chunky round crochet coasters in your choice of colours.
 show: true
 price: 6
-fixedColours: false
+fixedColours: true
 personalisable: false
 images:
   - src: /products/coasters.webp
