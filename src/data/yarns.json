@@ -208,6 +208,13 @@
       "hex": "#edc9ff",
       "image": "/yarn/1000230270.webp",
       "out": false
+    },
+    {
+      "code": "26 Sky Blue",
+      "name": "Sky Blue",
+      "hex": "#ffffff",
+      "image": "/yarn/1000231175.webp",
+      "out": false
     }
   ]
 }
