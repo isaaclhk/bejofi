@@ -1,5 +1,5 @@
 ---
-title: Name tote
+title: WIP
 category: gifts
 summary: A jute tote with a name of your choice.
 show: false
