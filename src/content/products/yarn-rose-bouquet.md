@@ -1,5 +1,5 @@
 ---
-title: Yarn rose bouquet
+title: Yarn Rose
 category: gifts
 summary: A bouquet of roses that never wilts.
 show: true
@@ -24,4 +24,4 @@ order: 71
 example: false
 ---
 
-Roses made from knitted cord, on green stems with looped leaves. A keepsake for Mother's Day, a birthday or a thank you.
+Rose made from knitted cord, on green stems with looped leaves. A keepsake for Mother's Day, a birthday or a thank you.
