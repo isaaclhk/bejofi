@@ -83,7 +83,7 @@ const gallery =
         <header class="info__head">
           {p.example && <span class="tag mono">Example product</span>}
           <h1>{p.title}</h1>
-          <p class="price mono">{price}</p>
+          <p class="price">{price}</p>
           <p class="status">
             <strong class={p.availability}>{availabilityLabels[p.availability]}</strong>
             {p.limited && !soldOut && <strong> · {p.limited}</strong>}
@@ -274,8 +274,9 @@ const gallery =
     font-size: var(--step-3);
   }
   .price {
+    font-family: var(--font-display);
     font-size: var(--step-1);
-    font-weight: 600;
+    font-weight: 500;
   }
   .tag {
     padding: 0.2rem 0.6rem;
