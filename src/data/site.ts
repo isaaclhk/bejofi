@@ -3,6 +3,7 @@
 // The admin leaves out fields that are empty, hence the defaults.
 import { z } from 'astro/zod';
 import data from './settings.json';
+import photos from './category-photos.json';
 
 const settings = z
   .object({
@@ -52,6 +53,9 @@ export const categories = [
 ] as const;
 
 export type CategoryId = (typeof categories)[number]['id'];
+
+// The picture chosen for each category in the admin; blank ones are left out.
+export const categoryPhotos = z.partialRecord(z.enum(categories.map((c) => c.id)), z.string()).parse(photos);
 
 export function categoryLabel(id: string) {
   return categories.find((c) => c.id === id)?.label ?? id;

@@ -8,21 +8,19 @@ import HowToOrder from '../components/HowToOrder.astro';
 import NameMorph from '../components/NameMorph.astro';
 import ChainDivider from '../components/ChainDivider.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
-import { categories, fairs, site } from '../data/site';
+import { categories, categoryPhotos, fairs, site } from '../data/site';
 import { whatsappLink, greeting } from '../lib/whatsapp';
 
 const products = (await getCollection('products', ({ data }) => data.show)).sort((a, b) => a.data.order - b.data.order);
 const limited = products.filter((p) => p.data.limited);
 const featured = products.slice(0, 4);
-// Photo for each category tile; the label beside it names it, so the image itself is decorative.
-const tiles: Record<string, string> = {
-  bags: '/home/tile-bags.webp',
-  'bag-charms': '/home/tile-bag-charms.webp',
-  wearables: '/home/tile-wearables.webp',
-  seasonal: '/home/tile-seasonal.webp',
-  gifts: '/home/tile-gifts.webp',
-  home: '/home/tile-home.webp',
-};
+// Each category's tile: the picture chosen in the admin, or else its first product's photo.
+// The label beside it names it, so the image itself is decorative.
+const tiles = categories.map((c) => ({
+  ...c,
+  photo:
+    categoryPhotos[c.id] || products.find((p) => p.data.category === c.id && p.data.images.length)?.data.images[0]?.src,
+}));
 ---
 
 <Base>
@@ -36,19 +34,11 @@ const tiles: Record<string, string> = {
       <h2 id="cat-h">What we make</h2>
     </div>
     <ul class="cats">
-      {categories.map((c, i) => (
+      {tiles.map((c, i) => (
         <li data-reveal style={`--i: ${i}`}>
           <a class="cat" href={`/shop/?c=${c.id}`}>
-            {tiles[c.id] ? (
-              <img
-                class="cat__photo"
-                src={tiles[c.id]}
-                alt=""
-                width="800"
-                height="800"
-                loading="lazy"
-                decoding="async"
-              />
+            {c.photo ? (
+              <img class="cat__photo" src={c.photo} alt="" width="800" height="800" loading="lazy" decoding="async" />
             ) : (
               <Placeholder label={c.label} ratio="1 / 1" />
             )}

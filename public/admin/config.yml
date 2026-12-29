@@ -1,4 +1,4 @@
-# The admin at /admin/, where the makers edit products, yarn colours and shop details.
+# The admin at /admin/, where the makers edit products, yarn colours, category pictures and shop details.
 # Saves go to the `preview` branch; the live site only changes when someone presses
 # "Publish changes" (see publish.js and .github/workflows/site.yml).
 
@@ -171,6 +171,74 @@ collections:
                   public_folder: /yarn,
                 }
               - { name: out, label: Run out for now, widget: boolean, default: false, required: false }
+      - name: categories
+        label: Category pictures
+        file: src/data/category-photos.json
+        # Each name is a category id from src/data/site.ts.
+        fields:
+          - {
+              name: bags,
+              label: Bags & pouches,
+              widget: image,
+              required: false,
+              hint: Square photos work best. Leave blank to use the first Bags & pouches product's photo.,
+              media_folder: /public/home,
+              public_folder: /home,
+            }
+          - {
+              name: bag-charms,
+              label: Bag charms,
+              widget: image,
+              required: false,
+              hint: Square photos work best. Leave blank to use the first Bag charms product's photo.,
+              media_folder: /public/home,
+              public_folder: /home,
+            }
+          - {
+              name: plushies,
+              label: Plushies,
+              widget: image,
+              required: false,
+              hint: Square photos work best. Leave blank to use the first Plushies product's photo.,
+              media_folder: /public/home,
+              public_folder: /home,
+            }
+          - {
+              name: wearables,
+              label: Wearables,
+              widget: image,
+              required: false,
+              hint: Square photos work best. Leave blank to use the first Wearables product's photo.,
+              media_folder: /public/home,
+              public_folder: /home,
+            }
+          - {
+              name: seasonal,
+              label: Seasonal,
+              widget: image,
+              required: false,
+              hint: Square photos work best. Leave blank to use the first Seasonal product's photo.,
+              media_folder: /public/home,
+              public_folder: /home,
+            }
+          - {
+              name: gifts,
+              label: Icord,
+              widget: image,
+              required: false,
+              hint: Square photos work best. Leave blank to use the first Icord product's photo.,
+              media_folder: /public/home,
+              public_folder: /home,
+            }
+          - {
+              name: home,
+              label: Home & accessories,
+              widget: image,
+              required: false,
+              hint: Square photos work best. Leave blank to use the first Home & accessories product's photo.,
+              media_folder: /public/home,
+              public_folder: /home,
+            }
       - name: settings
         label: Shop details
         file: src/data/settings.json
