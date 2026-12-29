@@ -39,6 +39,9 @@
     message.hidden = !text;
   };
 
+  // Tapping a message puts it away, as it can cover part of a list.
+  message.addEventListener('click', () => say(''));
+
   const publish = async () => {
     say('Checking…');
     const { sha } = await github('/commits/preview');
@@ -76,7 +79,11 @@
   // Only for people who are signed in, and not while a form is open: it would cover the fields,
   // and anything not saved yet wouldn't be published.
   const editing = () => /\/(new|entries)(\/|\?|$)/.test(location.hash);
-  const toggle = () => (box.hidden = !token() || editing());
+  // On phones the button sits in the top bar, which the search page and an open photo need
+  // for their own controls.
+  const phone = matchMedia('(width < 768px)');
+  const barInUse = () => phone.matches && /^#\/(search|assets\/.+\.\w+(\?|$))/.test(location.hash);
+  const toggle = () => (box.hidden = !token() || editing() || barInUse());
   toggle();
   setInterval(toggle, 1000);
   addEventListener('hashchange', toggle);

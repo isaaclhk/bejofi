@@ -30,6 +30,7 @@
         border: 1px solid #5c5660;
         background: #1a171b;
         color: #fff;
+        cursor: pointer;
       }
       #publish button {
         padding: 12px 20px;
@@ -45,10 +46,19 @@
         opacity: 0.6;
         cursor: default;
       }
-      /* On phones, sit above the admin's bottom menu. */
+      /* On phones, sit in the empty end of the admin's top bar, clear of the lists, the round
+         "new product" button and the bottom menu. Messages drop down below it. */
       @media (width < 768px) {
         #publish {
-          bottom: 72px;
+          top: 8px;
+          right: 8px;
+          bottom: auto;
+        }
+        #publish button {
+          order: -1;
+          min-height: 40px;
+          padding: 0 16px;
+          font-size: 14px;
         }
       }
     </style>
