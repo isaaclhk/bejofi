@@ -18,6 +18,9 @@ colours:
   - '76'
   - '77'
 personalisable: false
+images:
+  - src: /products/1000231401.webp
+    alt: Baby photo taken with photo prop at 4 months old
 order: 70
 example: false
 ---
