@@ -11,17 +11,12 @@ interface Props {
 const { product, index = 0 } = Astro.props;
 const p = product.data;
 const soldOut = p.availability === 'sold-out';
-// Most pieces are made to order, so only the exceptions are marked.
-const notes = [
-  p.availability !== 'made-to-order' && availabilityLabels[p.availability],
-  p.limited && !soldOut && 'Limited edition',
-].filter(Boolean);
 const singular = findCategory(p.category)?.singular ?? 'Piece';
 ---
 
 <article class="card" data-category={p.category} data-reveal style={`--i: ${index % 4}`}>
   <a class="card__link" href={`/shop/${product.id}/`}>
-    <div class="card__media">
+    <div class:list={['card__media', { 'card__media--sold-out': soldOut }]}>
       <ProductImage image={p.images[0]} fallback={`${singular}, front`} />
       {(p.images.length === 0 || p.images[1]) && (
         <ProductImage class="card__alt" image={p.images[1]} fallback={`${singular}, stitch close-up`} closeUp />
@@ -32,7 +27,9 @@ const singular = findCategory(p.category)?.singular ?? 'Piece';
   </a>
   <p class="card__meta mono">
     <span class="card__price">{formatPrice(p.price)}</span>
-    {notes.length > 0 && <span class:list={{ muted: !soldOut }}>{notes.join(' · ')}</span>}
+    {/* Most pieces are made to order, so only the exceptions are marked. */}
+    {p.availability !== 'made-to-order' && <span class={p.availability}>{availabilityLabels[p.availability]}</span>}
+    {p.limited && !soldOut && <span class="muted">Limited edition</span>}
   </p>
 </article>
 
@@ -54,6 +51,9 @@ const singular = findCategory(p.category)?.singular ?? 'Piece';
     transition:
       transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1),
       box-shadow 360ms ease;
+  }
+  .card__media--sold-out {
+    opacity: 0.55;
   }
   .card__media > :global(*) {
     transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);

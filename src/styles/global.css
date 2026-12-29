@@ -19,6 +19,10 @@
   --teal: #0e808a;
   --violet: #7a4cc2;
 
+  /* Availability dots */
+  --in-stock: #2e8b4f;
+  --sold-out: #8f8a92;
+
   --font-display: 'Funnel Display', 'Avenir Next', system-ui, sans-serif;
   --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'SF Mono', monospace;
@@ -131,6 +135,24 @@ p {
 
 .muted {
   color: var(--ink-soft);
+}
+
+/* Availability: the dot backs up the words, never replaces them. */
+.in-stock::before,
+.sold-out::before {
+  content: '';
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: var(--in-stock);
+}
+.sold-out {
+  color: var(--ink-soft);
+}
+.sold-out::before {
+  background: var(--sold-out);
 }
 
 /* Buttons */

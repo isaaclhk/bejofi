@@ -85,7 +85,7 @@ const gallery =
           <h1>{p.title}</h1>
           <p class="price mono">{price}</p>
           <p class="status">
-            <strong>{availabilityLabels[p.availability]}</strong>
+            <strong class={p.availability}>{availabilityLabels[p.availability]}</strong>
             {p.limited && !soldOut && <strong> · {p.limited}</strong>}
             {p.makingTime && p.availability === 'made-to-order' && (
               <span class="muted"> · ready in {p.makingTime}</span>
