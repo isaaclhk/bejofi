@@ -13,4 +13,6 @@ order: 100
 example: false
 ---
 
+Height: 47cm
+
 Last piece
