@@ -5,7 +5,7 @@ import ProductImage from '../../components/ProductImage.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
 import YarnPicker from '../../components/YarnPicker.astro';
-import { categories, categoryLabel, formatPrice, site } from '../../data/site';
+import { findCategory, formatPrice, site } from '../../data/site';
 import { whatsappLink, greeting } from '../../lib/whatsapp';
 import { coloursFor } from '../../data/yarns';
 
@@ -20,7 +20,8 @@ interface Props {
 const { product } = Astro.props;
 const p = product.data;
 const { Content } = await render(product);
-const singular = categories.find((c) => c.id === p.category)?.singular ?? 'Piece';
+const category = findCategory(p.category);
+const singular = category?.singular ?? 'Piece';
 
 const related = (await getCollection('products', ({ data }) => data.show))
   .filter((o) => o.data.category === p.category && o.id !== product.id)
@@ -54,7 +55,13 @@ const gallery =
 <Base title={p.title} description={p.summary}>
   <div class="wrap page">
     <nav class="crumbs mono" aria-label="Breadcrumb">
-      <a href="/shop/">Shop</a> / <a href={`/shop/?c=${p.category}`}>{categoryLabel(p.category)}</a>
+      <a href="/shop/">Shop</a>
+      {category && (
+        <>
+          {' / '}
+          <a href={`/shop/?c=${category.id}`}>{category.label}</a>
+        </>
+      )}
     </nav>
 
     <article class="product">
@@ -161,7 +168,7 @@ const gallery =
 
     {related.length > 0 && (
       <section class="related" aria-labelledby="rel-h">
-        <h2 id="rel-h">More {categoryLabel(p.category).toLowerCase()}</h2>
+        <h2 id="rel-h">{category ? `More ${category.label.toLowerCase()}` : 'More designs'}</h2>
         <div class="grid">
           {related.map((r) => (
             <ProductCard product={r} />

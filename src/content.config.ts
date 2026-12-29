@@ -6,7 +6,8 @@ const products = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/products' }),
   schema: z.object({
     title: z.string(),
-    category: z.enum(['bags', 'bag-charms', 'plushies', 'wearables', 'seasonal', 'gifts', 'home']),
+    // The id of a category in src/data/categories.json.
+    category: z.string(),
     // One short sentence for cards and search results.
     summary: z.string(),
     // Price in S$. Leave out until it's confirmed.

@@ -23,7 +23,7 @@ The admin's sign-in needs to know too: add the new address to `ALLOWED_DOMAINS` 
 
 ## Editing content: the admin
 
-The makers edit products, yarn colours, category pictures and shop details at `/admin/` ([Sveltia CMS](https://github.com/sveltia/sveltia-cms), set up in `public/admin/config.yml`).
+The makers edit products, yarn colours, categories and shop details at `/admin/` ([Sveltia CMS](https://github.com/sveltia/sveltia-cms), set up in `public/admin/config.yml`).
 
 - **Saving** stores the change on the `preview` branch. The live site doesn't change; Cloudflare Pages rebuilds the preview site (<https://preview.bejofi.pages.dev>) so you can check it.
 - After each save, GitHub checks that the site still builds (`.github/workflows/site.yml`).
@@ -36,7 +36,7 @@ What's behind the forms:
 
 - Products: one Markdown file each in `src/content/products/`, checked by `src/content.config.ts`
 - Yarn colours: `src/data/yarns.json`, checked by `src/data/yarns.ts`
-- Category pictures: `src/data/category-photos.json`, checked by `src/data/site.ts`
+- Categories: `src/data/categories.json`, checked by `src/data/site.ts`
 - Shop details (WhatsApp number, links, delivery, craft fairs): `src/data/settings.json`, checked by `src/data/site.ts`
 
 Photos uploaded in the admin are shrunk and saved as WebP in `public/products/`, `public/yarn/` and `public/home/`.
@@ -52,4 +52,4 @@ Photos uploaded in the admin are shrunk and saved as WebP in `public/products/`,
 
 - In the admin: the WhatsApp number, Instagram and Facebook links, delivery details, craft fairs, prices, making times, yarn and sizes for each product, and real yarn colours (then turn off "These are placeholder colours").
 - In `src/data/site.ts`: `makers`, the other three members' names, if they'd like to be named.
-- Photos: the home page hero uses product photos (`src/components/Hero.astro`), the category tiles are set in the admin (Shop → Category pictures) and the Our story page uses `public/story/`.
+- Photos: the home page hero uses product photos (`src/components/Hero.astro`), the category tiles are set in the admin (Shop → Categories) and the Our story page uses `public/story/`.

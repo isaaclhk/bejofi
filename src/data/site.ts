@@ -3,7 +3,7 @@
 // The admin leaves out fields that are empty, hence the defaults.
 import { z } from 'astro/zod';
 import data from './settings.json';
-import photos from './category-photos.json';
+import categoryData from './categories.json';
 
 const settings = z
   .object({
@@ -41,24 +41,26 @@ export const makers = [
   { initial: 'F', colour: 'violet', name: 'Fiona' },
 ] as const;
 
-export const categories = [
-  { id: 'bags', label: 'Bags & pouches', singular: 'Bag or pouch' },
-  { id: 'bag-charms', label: 'Bag charms', singular: 'Bag charm' },
-  { id: 'plushies', label: 'Plushies', singular: 'Plushie' },
-  { id: 'wearables', label: 'Wearables', singular: 'Wearable' },
-  { id: 'seasonal', label: 'Seasonal', singular: 'Seasonal piece' },
-  // Was called Gifts; the id stays so saved products and links keep working.
-  { id: 'gifts', label: 'Icord', singular: 'Icord piece' },
-  { id: 'home', label: 'Home & accessories', singular: 'Home piece' },
-] as const;
+// What we make, in the order shown. Products refer to a category by its id, so names can change.
+export const categories = z
+  .object({
+    categories: z.array(
+      z.object({
+        id: z.string().min(1),
+        name: z.string().min(1),
+        // What to call one piece, e.g. "Bag charm".
+        singular: z.string().optional(),
+        // Its picture on the home page.
+        photo: z.string().optional(),
+      }),
+    ),
+  })
+  .parse(categoryData)
+  .categories.map((c) => ({ id: c.id, label: c.name, singular: c.singular || c.name, photo: c.photo }));
 
-export type CategoryId = (typeof categories)[number]['id'];
-
-// The picture chosen for each category in the admin; blank ones are left out.
-export const categoryPhotos = z.partialRecord(z.enum(categories.map((c) => c.id)), z.string()).parse(photos);
-
-export function categoryLabel(id: string) {
-  return categories.find((c) => c.id === id)?.label ?? id;
+// Undefined if the category has since been removed in the admin.
+export function findCategory(id: string) {
+  return categories.find((c) => c.id === id);
 }
 
 export function formatPrice(price: number | null | undefined) {

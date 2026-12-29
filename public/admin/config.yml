@@ -1,4 +1,4 @@
-# The admin at /admin/, where the makers edit products, yarn colours, category pictures and shop details.
+# The admin at /admin/, where the makers edit products, yarn colours, categories and shop details.
 # Saves go to the `preview` branch; the live site only changes when someone presses
 # "Publish changes" (see publish.js and .github/workflows/site.yml).
 
@@ -48,15 +48,13 @@ collections:
       - { name: title, label: Name }
       - name: category
         label: Category
-        widget: select
-        options:
-          - { label: Bags & pouches, value: bags }
-          - { label: Bag charms, value: bag-charms }
-          - { label: Plushies, value: plushies }
-          - { label: Wearables, value: wearables }
-          - { label: Seasonal, value: seasonal }
-          - { label: Icord, value: gifts }
-          - { label: Home & accessories, value: home }
+        widget: relation
+        collection: shop
+        file: categories
+        value_field: 'categories.*.id'
+        display_fields: ['categories.*.name']
+        search_fields: ['categories.*.name']
+        hint: To add or rename categories, go to Shop, then Categories.
       - { name: summary, label: Short description, hint: 'One sentence, shown on the shop page.' }
       - name: show
         label: Show on site
@@ -172,73 +170,38 @@ collections:
                 }
               - { name: out, label: Run out for now, widget: boolean, default: false, required: false }
       - name: categories
-        label: Category pictures
-        file: src/data/category-photos.json
-        # Each name is a category id from src/data/site.ts.
+        label: Categories
+        file: src/data/categories.json
         fields:
-          - {
-              name: bags,
-              label: Bags & pouches,
-              widget: image,
-              required: false,
-              hint: Square photos work best. Leave blank to use the first Bags & pouches product's photo.,
-              media_folder: /public/home,
-              public_folder: /home,
-            }
-          - {
-              name: bag-charms,
-              label: Bag charms,
-              widget: image,
-              required: false,
-              hint: Square photos work best. Leave blank to use the first Bag charms product's photo.,
-              media_folder: /public/home,
-              public_folder: /home,
-            }
-          - {
-              name: plushies,
-              label: Plushies,
-              widget: image,
-              required: false,
-              hint: Square photos work best. Leave blank to use the first Plushies product's photo.,
-              media_folder: /public/home,
-              public_folder: /home,
-            }
-          - {
-              name: wearables,
-              label: Wearables,
-              widget: image,
-              required: false,
-              hint: Square photos work best. Leave blank to use the first Wearables product's photo.,
-              media_folder: /public/home,
-              public_folder: /home,
-            }
-          - {
-              name: seasonal,
-              label: Seasonal,
-              widget: image,
-              required: false,
-              hint: Square photos work best. Leave blank to use the first Seasonal product's photo.,
-              media_folder: /public/home,
-              public_folder: /home,
-            }
-          - {
-              name: gifts,
-              label: Icord,
-              widget: image,
-              required: false,
-              hint: Square photos work best. Leave blank to use the first Icord product's photo.,
-              media_folder: /public/home,
-              public_folder: /home,
-            }
-          - {
-              name: home,
-              label: Home & accessories,
-              widget: image,
-              required: false,
-              hint: Square photos work best. Leave blank to use the first Home & accessories product's photo.,
-              media_folder: /public/home,
-              public_folder: /home,
-            }
+          - name: categories
+            label: Categories
+            label_singular: category
+            widget: list
+            max: 10
+            allow_duplicate: false
+            summary: '{{name}}'
+            thumbnail: photo
+            collapsed: true
+            hint: Up to 10, shown in this order. A new category appears on the site once it has a product. Before removing one, move its products to another category.
+            fields:
+              # Products point to this, so a category can be renamed freely. Made automatically.
+              - { name: id, widget: hidden, default: '{{uuid_shorter}}' }
+              - { name: name, label: Name, hint: 'e.g. Bag charms' }
+              - {
+                  name: singular,
+                  label: Name for one piece,
+                  required: false,
+                  hint: 'e.g. Bag charm. Shown on the custom request form.',
+                }
+              - {
+                  name: photo,
+                  label: Picture,
+                  widget: image,
+                  required: false,
+                  hint: Square photos work best. Leave blank to use its first product's photo.,
+                  media_folder: /public/home,
+                  public_folder: /home,
+                }
       - name: settings
         label: Shop details
         file: src/data/settings.json

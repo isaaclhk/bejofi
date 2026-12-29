@@ -1,0 +1,45 @@
+{
+  "categories": [
+    {
+      "id": "bags",
+      "name": "Bags & pouches",
+      "singular": "Bag or pouch",
+      "photo": "/home/tile-bags.webp"
+    },
+    {
+      "id": "bag-charms",
+      "name": "Bag charms",
+      "singular": "Bag charm",
+      "photo": "/home/tile-bag-charms.webp"
+    },
+    {
+      "id": "plushies",
+      "name": "Plushies",
+      "singular": "Plushie"
+    },
+    {
+      "id": "wearables",
+      "name": "Wearables",
+      "singular": "Wearable",
+      "photo": "/home/tile-wearables.webp"
+    },
+    {
+      "id": "seasonal",
+      "name": "Seasonal",
+      "singular": "Seasonal piece",
+      "photo": "/home/tile-seasonal.webp"
+    },
+    {
+      "id": "gifts",
+      "name": "Icord",
+      "singular": "Icord piece",
+      "photo": "/home/tile-gifts.webp"
+    },
+    {
+      "id": "home",
+      "name": "Home & accessories",
+      "singular": "Home piece",
+      "photo": "/home/tile-home.webp"
+    }
+  ]
+}

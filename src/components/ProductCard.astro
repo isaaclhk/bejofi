@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import ProductImage from './ProductImage.astro';
-import { categories, formatPrice } from '../data/site';
+import { findCategory, formatPrice } from '../data/site';
 
 interface Props {
   product: CollectionEntry<'products'>;
@@ -10,7 +10,7 @@ interface Props {
 }
 const { product, index = 0 } = Astro.props;
 const p = product.data;
-const singular = categories.find((c) => c.id === p.category)?.singular ?? 'Piece';
+const singular = findCategory(p.category)?.singular ?? 'Piece';
 ---
 
 <article class="card" data-category={p.category} data-reveal style={`--i: ${index % 4}`}>

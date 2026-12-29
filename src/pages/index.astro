@@ -8,7 +8,7 @@ import HowToOrder from '../components/HowToOrder.astro';
 import NameMorph from '../components/NameMorph.astro';
 import ChainDivider from '../components/ChainDivider.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
-import { categories, categoryPhotos, fairs, site } from '../data/site';
+import { categories, fairs, site } from '../data/site';
 import { whatsappLink, greeting } from '../lib/whatsapp';
 
 const products = (await getCollection('products', ({ data }) => data.show)).sort((a, b) => a.data.order - b.data.order);
@@ -16,11 +16,12 @@ const limited = products.filter((p) => p.data.limited);
 const featured = products.slice(0, 4);
 // Each category's tile: the picture chosen in the admin, or else its first product's photo.
 // The label beside it names it, so the image itself is decorative.
-const tiles = categories.map((c) => ({
-  ...c,
-  photo:
-    categoryPhotos[c.id] || products.find((p) => p.data.category === c.id && p.data.images.length)?.data.images[0]?.src,
-}));
+// Categories with no products yet are left out.
+const tiles = categories.flatMap((c) => {
+  const pieces = products.filter((p) => p.data.category === c.id);
+  if (pieces.length === 0) return [];
+  return { ...c, photo: c.photo || pieces.find((p) => p.data.images.length)?.data.images[0].src };
+});
 ---
 
 <Base>
