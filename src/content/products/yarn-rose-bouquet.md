@@ -4,6 +4,7 @@ category: gifts
 summary: A bouquet of roses that never wilts.
 show: true
 price: 12
+availability: made-to-order
 fixedColours: false
 colours:
   - '05'

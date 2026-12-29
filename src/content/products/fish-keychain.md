@@ -4,6 +4,7 @@ category: bag-charms
 summary: A colourful crochet fish on a clip.
 show: true
 price: 12
+availability: made-to-order
 fixedColours: true
 personalisable: false
 images:

@@ -3,6 +3,7 @@ title: WIP
 category: gifts
 summary: A jute tote with a name of your choice.
 show: false
+availability: made-to-order
 fixedColours: false
 personalisable: true
 personalisationNote: Add a name or short word

@@ -4,6 +4,7 @@ category: home
 summary: A crochet tie that keeps your charging cable tidy.
 show: true
 price: 5
+availability: made-to-order
 fixedColours: true
 personalisable: false
 images:

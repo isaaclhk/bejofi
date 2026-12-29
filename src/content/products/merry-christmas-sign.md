@@ -3,6 +3,7 @@ title: Merry Christmas sign
 category: seasonal
 summary: A red knitted-cord Merry Christmas sign.
 show: true
+availability: made-to-order
 limited: Limited edition · order-by date to confirm
 fixedColours: true
 personalisable: false

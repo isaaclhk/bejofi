@@ -3,6 +3,7 @@ title: Mesh shoulder bag
 category: bags
 summary: A slouchy open-mesh shoulder bag in soft beige.
 show: true
+availability: made-to-order
 fixedColours: true
 personalisable: false
 images:

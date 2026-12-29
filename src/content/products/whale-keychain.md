@@ -4,6 +4,7 @@ category: bag-charms
 summary: A round little whale to clip on your bag or keys.
 show: true
 price: 12
+availability: made-to-order
 fixedColours: true
 personalisable: false
 images:

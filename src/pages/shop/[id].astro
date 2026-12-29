@@ -5,7 +5,7 @@ import ProductImage from '../../components/ProductImage.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
 import YarnPicker from '../../components/YarnPicker.astro';
-import { findCategory, formatPrice, site } from '../../data/site';
+import { availabilityLabels, findCategory, formatPrice, site } from '../../data/site';
 import { whatsappLink, greeting } from '../../lib/whatsapp';
 import { coloursFor } from '../../data/yarns';
 
@@ -29,6 +29,9 @@ const related = (await getCollection('products', ({ data }) => data.show))
 
 const price = formatPrice(p.price);
 const baseMessage = `${greeting} I'd like to order:\n${p.title}${p.price == null ? '' : ` (${price})`}`;
+
+const soldOut = p.availability === 'sold-out';
+const soldOutMessage = `${greeting} I'd like to ask about:\n${p.title} (sold out)\n${new URL(Astro.url.pathname, Astro.site)}`;
 
 const customColoursMessage = `${greeting} I'd like to ask about custom colours for:\n${p.title}`;
 
@@ -82,8 +85,11 @@ const gallery =
           <h1>{p.title}</h1>
           <p class="price mono">{price}</p>
           <p class="status">
-            {p.limited ? <strong>{p.limited}</strong> : <strong>Made to order</strong>}
-            {p.makingTime && <span class="muted"> · ready in {p.makingTime}</span>}
+            <strong>{availabilityLabels[p.availability]}</strong>
+            {p.limited && !soldOut && <strong> · {p.limited}</strong>}
+            {p.makingTime && p.availability === 'made-to-order' && (
+              <span class="muted"> · ready in {p.makingTime}</span>
+            )}
           </p>
         </header>
 
@@ -91,63 +97,76 @@ const gallery =
           <Content />
         </div>
 
-        <form class="order" data-order data-base={baseMessage} data-number={site.whatsappNumber} novalidate>
-          {p.fixedColours ? (
-            <p>
-              Comes in the colours shown. For other colours,{' '}
-              <a href={whatsappLink(customColoursMessage)} target="_blank" rel="noopener">
-                ask us on WhatsApp
+        {soldOut ? (
+          <div class="order">
+            <p>This piece is sold out. Message us to ask about another one.</p>
+            <div class="order__bar">
+              <a class="btn order__btn" href={whatsappLink(soldOutMessage)} target="_blank" rel="noopener">
+                <WhatsAppIcon />
+                Ask on WhatsApp
               </a>
-              .
+            </div>
+          </div>
+        ) : (
+          <form class="order" data-order data-base={baseMessage} data-number={site.whatsappNumber} novalidate>
+            {p.fixedColours ? (
+              <p>
+                Comes in the colours shown. For other colours,{' '}
+                <a href={whatsappLink(customColoursMessage)} target="_blank" rel="noopener">
+                  ask us on WhatsApp
+                </a>
+                .
+              </p>
+            ) : (
+              <div class="field">
+                <label for="colour">
+                  Colours you'd like <span class="hint">(optional)</span>
+                </label>
+                <input
+                  class="input"
+                  id="colour"
+                  name="colour"
+                  type="text"
+                  placeholder={exampleColour ? `e.g. ${exampleColour.code} ${exampleColour.name}` : undefined}
+                />
+                <YarnPicker target="colour" colours={colours} />
+                <span class="hint">Not sure? We can choose together in the chat.</span>
+              </div>
+            )}
+
+            {p.personalisable && (
+              <div class="field">
+                <label for="personal">Name or message to add</label>
+                <input class="input" id="personal" name="personal" type="text" />
+                {p.personalisationNote && <span class="hint">{p.personalisationNote}</span>}
+              </div>
+            )}
+
+            <div class="order__row">
+              <div class="field">
+                <label for="qty">How many</label>
+                <input class="input" id="qty" name="qty" type="number" min="1" max="50" value="1" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="needed">
+                  Needed by <span class="muted">(optional)</span>
+                </label>
+                <input class="input" id="needed" name="needed" type="date" />
+              </div>
+            </div>
+
+            <div class="order__bar">
+              <a class="btn order__btn" href={whatsappLink(baseMessage)} target="_blank" rel="noopener" data-order-link>
+                <WhatsAppIcon />
+                Order on WhatsApp
+              </a>
+            </div>
+            <p class="hint order__note">
+              We'll confirm the price and timing before you pay by PayNow.{' '}
+              <a href="/how-to-order/">How ordering works</a>
             </p>
-          ) : (
-            <div class="field">
-              <label for="colour">
-                Colours you'd like <span class="hint">(optional)</span>
-              </label>
-              <input
-                class="input"
-                id="colour"
-                name="colour"
-                type="text"
-                placeholder={exampleColour ? `e.g. ${exampleColour.code} ${exampleColour.name}` : undefined}
-              />
-              <YarnPicker target="colour" colours={colours} />
-              <span class="hint">Not sure? We can choose together in the chat.</span>
-            </div>
-          )}
-
-          {p.personalisable && (
-            <div class="field">
-              <label for="personal">Name or message to add</label>
-              <input class="input" id="personal" name="personal" type="text" />
-              {p.personalisationNote && <span class="hint">{p.personalisationNote}</span>}
-            </div>
-          )}
-
-          <div class="order__row">
-            <div class="field">
-              <label for="qty">How many</label>
-              <input class="input" id="qty" name="qty" type="number" min="1" max="50" value="1" inputmode="numeric" />
-            </div>
-            <div class="field">
-              <label for="needed">
-                Needed by <span class="muted">(optional)</span>
-              </label>
-              <input class="input" id="needed" name="needed" type="date" />
-            </div>
-          </div>
-
-          <div class="order__bar">
-            <a class="btn order__btn" href={whatsappLink(baseMessage)} target="_blank" rel="noopener" data-order-link>
-              <WhatsAppIcon />
-              Order on WhatsApp
-            </a>
-          </div>
-          <p class="hint order__note">
-            We'll confirm the price and timing before you pay by PayNow. <a href="/how-to-order/">How ordering works</a>
-          </p>
-        </form>
+          </form>
+        )}
 
         {specs.length > 0 && (
           <dl class="label mono" aria-label="Details">

@@ -4,6 +4,7 @@ category: bags
 summary: A little whale that holds your bits and pieces.
 show: true
 price: 12
+availability: made-to-order
 fixedColours: true
 personalisable: false
 images:

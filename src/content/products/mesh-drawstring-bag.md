@@ -4,6 +4,7 @@ category: bags
 summary: A small mesh drawstring bag in your choice of colour.
 show: true
 price: 20
+availability: made-to-order
 fixedColours: false
 colours:
   - '26'

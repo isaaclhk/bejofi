@@ -4,6 +4,7 @@ category: bags
 summary: A cheeky fish-face pouch with two little charms.
 show: true
 price: 20
+availability: made-to-order
 fixedColours: true
 personalisable: false
 images:

@@ -4,6 +4,7 @@ category: seasonal
 summary: A merry christmas card with a knitted-cord tree.
 show: true
 price: 8
+availability: made-to-order
 limited: Limited edition · order-by date to confirm
 fixedColours: true
 personalisable: false

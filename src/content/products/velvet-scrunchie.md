@@ -4,6 +4,7 @@ category: wearables
 summary: A soft velvet-yarn scrunchie that's gentle on hair.
 show: true
 price: 5
+availability: made-to-order
 fixedColours: true
 personalisable: false
 images:

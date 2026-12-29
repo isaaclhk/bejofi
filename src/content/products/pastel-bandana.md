@@ -4,6 +4,7 @@ category: wearables
 summary: A pastel crochet bandana with a scalloped edge.
 show: true
 price: 18
+availability: made-to-order
 fixedColours: true
 personalisable: false
 details:

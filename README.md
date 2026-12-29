@@ -29,6 +29,7 @@ The makers edit products, yarn colours, categories and shop details at `/admin/`
 - After each save, GitHub checks that the site still builds (`.github/workflows/site.yml`).
 - The admin's **Publish changes** button builds once more and, only if that works, moves everything to `main`. Cloudflare Pages then puts it live at <https://bejofi.pages.dev>. If the build fails, nothing goes live and GitHub emails whoever pressed the button.
 - **Show on site**, on each product, hides a piece without deleting it.
+- **Availability**, on each product, says whether it's made to order, in stock or sold out. Sold-out pieces stay on the site, with a button to ask on WhatsApp instead of the order form.
 - **Available colours**, on each product, picks which shades from the yarn chart customers are offered. Left blank, they see them all.
 - **Fixed colours**, on each product, takes the colour choice away and shows a note to ask about custom colours on WhatsApp.
 

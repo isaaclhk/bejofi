@@ -4,6 +4,7 @@ category: bags
 summary: Personalised Jute Bag
 show: true
 price: 25
+availability: made-to-order
 fixedColours: false
 colours:
   - '37'

@@ -4,6 +4,7 @@ category: bags
 summary: A sage green crochet shoulder bag with a white strap.
 show: true
 price: 50
+availability: made-to-order
 fixedColours: true
 personalisable: false
 images:

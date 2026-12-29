@@ -3,6 +3,7 @@ title: Sweet Home sign
 category: home
 summary: A knitted-cord Sweet Home sign for your wall.
 show: true
+availability: made-to-order
 fixedColours: false
 colours:
   - '05'

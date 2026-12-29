@@ -70,6 +70,15 @@ collections:
           required: false,
           hint: Leave blank until it's decided.,
         }
+      - name: availability
+        label: Availability
+        widget: select
+        default: made-to-order
+        options:
+          - { label: Made to order, value: made-to-order }
+          - { label: In stock, value: in-stock }
+          - { label: Sold out, value: sold-out }
+        hint: Shown to customers. Sold-out pieces stay on the site, but customers can only ask about them, not order.
       - { name: makingTime, label: Making time, required: false, hint: 'e.g. about 2 weeks' }
       - {
           name: limited,

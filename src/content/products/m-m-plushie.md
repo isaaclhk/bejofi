@@ -4,6 +4,7 @@ category: plushies
 summary: 'Height: 47cm'
 show: true
 price: 100
+availability: in-stock
 fixedColours: true
 personalisable: false
 images:

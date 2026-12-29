@@ -12,6 +12,8 @@ const products = defineCollection({
     summary: z.string(),
     // Price in S$. Leave out until it's confirmed.
     price: z.number().nullable().default(null),
+    // Shown on the shop and product pages. Sold-out pieces stay on the site but can't be ordered.
+    availability: z.enum(['made-to-order', 'in-stock', 'sold-out']).default('made-to-order'),
     // e.g. "about 2 weeks"
     makingTime: z.string().nullable().default(null),
     personalisable: z.boolean().default(false),

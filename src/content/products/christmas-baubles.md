@@ -4,6 +4,7 @@ category: seasonal
 summary: Crochet baubles for the tree, on their own or as a gift box of four.
 show: true
 price: 45
+availability: made-to-order
 limited: Limited edition · order-by date to confirm
 fixedColours: true
 personalisable: false

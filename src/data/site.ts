@@ -41,6 +41,12 @@ export const makers = [
   { initial: 'F', colour: 'violet', name: 'Fiona' },
 ] as const;
 
+export const availabilityLabels = {
+  'made-to-order': 'Made to order',
+  'in-stock': 'In stock',
+  'sold-out': 'Sold out',
+} as const;
+
 // What we make, in the order shown. Products refer to a category by its id, so names can change.
 export const categories = z
   .object({

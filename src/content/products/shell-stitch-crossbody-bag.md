@@ -4,6 +4,7 @@ category: bags
 summary: A blue shell-stitch sling bag with a matching mini-bag charm.
 show: true
 price: 50
+availability: made-to-order
 fixedColours: true
 personalisable: false
 images:

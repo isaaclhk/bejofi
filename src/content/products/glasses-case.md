@@ -3,6 +3,7 @@ title: WIP
 category: bags
 summary: Wip.
 show: false
+availability: made-to-order
 fixedColours: true
 personalisable: false
 images:
