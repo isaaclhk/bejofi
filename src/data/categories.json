@@ -15,7 +15,8 @@
     {
       "id": "plushies",
       "name": "Plushies",
-      "singular": "Plushie"
+      "singular": "Plushie",
+      "photo": "/home/1000231379.webp"
     },
     {
       "id": "wearables",
