@@ -24,16 +24,16 @@
       "photo": "/home/tile-wearables.webp"
     },
     {
+      "id": "gifts",
+      "name": "Icord",
+      "singular": "Icord piece",
+      "photo": "/home/1000231378.webp"
+    },
+    {
       "id": "seasonal",
       "name": "Seasonal",
       "singular": "Seasonal piece",
       "photo": "/home/tile-seasonal.webp"
-    },
-    {
-      "id": "gifts",
-      "name": "Icord",
-      "singular": "Icord piece",
-      "photo": "/home/tile-gifts.webp"
     },
     {
       "id": "home",
